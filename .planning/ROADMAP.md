@@ -42,7 +42,10 @@ All decisions made here cannot be retrofitted without rewriting the data model.
      UNIQUE constraint is present — verifiable by inspecting the schema
   4. The FastAPI application responds to a health-check route, confirming the API skeleton
      is wired to the database
-**Plans**: TBD
+**Plans**: 3 plans
+- [ ] 01-01-PLAN.md — Project scaffold & backend infrastructure
+- [ ] 01-02-PLAN.md — Database foundation & core models
+- [ ] 01-03-PLAN.md — Migrations & API health verification
 
 ### Phase 2: PDF Ingestion and Account Management
 **Goal**: Users can upload PDF bank statements for all household accounts and have
@@ -126,7 +129,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation and Data Model | 0/TBD | Not started | - |
+| 1. Foundation and Data Model | 0/3 | Not started | - |
 | 2. PDF Ingestion and Account Management | 0/TBD | Not started | - |
 | 3. Transaction Management and Categorisation | 0/TBD | Not started | - |
 | 4. Budgeting and Reporting | 0/TBD | Not started | - |
