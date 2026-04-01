@@ -16,7 +16,7 @@ phase delivers a coherent, independently verifiable capability before the next b
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation and Data Model** - Project scaffold, database schema, and all foundational constraints established before any feature code is written
+- [x] **Phase 1: Foundation and Data Model** - Project scaffold, database schema, and all foundational constraints established before any feature code is written (completed 2026-04-01)
 - [ ] **Phase 2: PDF Ingestion and Account Management** - Working PDF upload pipeline for all household accounts; transactions land in the database correctly
 - [ ] **Phase 3: Transaction Management and Categorisation** - Full transaction workflow including viewing, filtering, manual assignment, auto-categorisation rules, and interest/principal split
 - [ ] **Phase 4: Budgeting and Reporting** - Spending by category, budget vs actual, income vs expenses, and net worth views that make the app a genuine spreadsheet replacement
@@ -45,7 +45,7 @@ All decisions made here cannot be retrofitted without rewriting the data model.
 **Plans**: 3 plans
 - [x] 01-01-PLAN.md — Project scaffold & backend infrastructure
 - [x] 01-02-PLAN.md — Database foundation & core models
-- [ ] 01-03-PLAN.md — Migrations & API health verification
+- [x] 01-03-PLAN.md — Migrations & API health verification
 
 ### Phase 2: PDF Ingestion and Account Management
 **Goal**: Users can upload PDF bank statements for all household accounts and have
@@ -129,7 +129,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation and Data Model | 2/3 | In Progress|  |
+| 1. Foundation and Data Model | 3/3 | Complete   | 2026-04-01 |
 | 2. PDF Ingestion and Account Management | 0/TBD | Not started | - |
 | 3. Transaction Management and Categorisation | 0/TBD | Not started | - |
 | 4. Budgeting and Reporting | 0/TBD | Not started | - |

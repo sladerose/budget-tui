@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 01-foundation-and-data-model/01-02-PLAN.md
-last_updated: "2026-04-01T14:16:32.846Z"
+status: verifying
+stopped_at: Completed 01-foundation-and-data-model/01-03-PLAN.md
+last_updated: "2026-04-01T14:22:27.888Z"
 last_activity: 2026-04-01
 progress:
   total_phases: 5
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 3
-  completed_plans: 2
+  completed_plans: 3
   percent: 0
 ---
 
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-04-01)
 
 Phase: 01 (foundation-and-data-model) — EXECUTING
 Plan: 3 of 3
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-04-01
 
 Progress: [░░░░░░░░░░] 0%
@@ -54,6 +54,7 @@ Progress: [░░░░░░░░░░] 0%
 *Updated after each plan completion*
 | Phase 01-foundation-and-data-model P01 | 25 | 3 tasks | 23 files |
 | Phase 01-foundation-and-data-model P02 | 3 | 3 tasks | 8 files |
+| Phase 01-foundation-and-data-model P03 | 18 | 3 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -78,6 +79,9 @@ Recent decisions affecting current work:
 - [Phase 01-foundation-and-data-model]: Transaction.category_id added as nullable FK to Category — avoids join table and future ALTER TABLE migration
 - [Phase 01-foundation-and-data-model]: CategoryRule.priority (Integer) added for deterministic multi-rule categorisation matching
 - [Phase 01-foundation-and-data-model]: ImportBatch omits SoftDeleteMixin — file import history is an audit trail, only hard-deleted
+- [Phase 01-foundation-and-data-model]: render_as_batch=True in Alembic env.py — SQLite does not support ALTER COLUMN natively; batch mode rewrites tables transparently
+- [Phase 01-foundation-and-data-model]: Global soft-delete filter via Session do_orm_execute with include_subclasses=True — covers all SoftDeleteMixin models automatically
+- [Phase 01-foundation-and-data-model]: WAL mode set on Engine connect event (not first_connect) — ensures every new connection activates WAL, including test sessions
 
 ### Pending Todos
 
@@ -95,6 +99,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-01T14:16:32.843Z
-Stopped at: Completed 01-foundation-and-data-model/01-02-PLAN.md
+Last session: 2026-04-01T14:22:20.610Z
+Stopped at: Completed 01-foundation-and-data-model/01-03-PLAN.md
 Resume file: None
