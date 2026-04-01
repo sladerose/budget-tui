@@ -1,7 +1,11 @@
-from fastapi import FastAPI, Depends
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.core.config import settings
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
 from app.api.deps import api_key_auth
+from app.core.config import settings
+from app.db.session import get_db
 
 app = FastAPI(title="Budget Platform API")
 
@@ -13,9 +17,19 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 @app.get("/health")
-def health_check():
-    return {"status": "ok"}
+def health_check(db: Session = Depends(get_db)):
+    """Return API and database connectivity status."""
+    db_ok = False
+    try:
+        db.execute(text("SELECT 1")).scalar()
+        db_ok = True
+    except Exception:
+        db_ok = False
+
+    return {"status": "ok", "db": "connected" if db_ok else "error"}
+
 
 @app.get("/api/v1/verify-key", dependencies=[Depends(api_key_auth)])
 def verify_key():
