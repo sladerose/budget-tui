@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-foundation-and-data-model/01-01-PLAN.md
-last_updated: "2026-04-01T14:11:43.466Z"
+stopped_at: Completed 01-foundation-and-data-model/01-02-PLAN.md
+last_updated: "2026-04-01T14:16:32.846Z"
 last_activity: 2026-04-01
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-04-01)
 ## Current Position
 
 Phase: 01 (foundation-and-data-model) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-04-01
 
@@ -53,6 +53,7 @@ Progress: [░░░░░░░░░░] 0%
 
 *Updated after each plan completion*
 | Phase 01-foundation-and-data-model P01 | 25 | 3 tasks | 23 files |
+| Phase 01-foundation-and-data-model P02 | 3 | 3 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -73,6 +74,10 @@ Recent decisions affecting current work:
 - [Phase 01-foundation-and-data-model]: Used uv for Python dependency management — fast, lockfile-based, no virtualenv sprawl
 - [Phase 01-foundation-and-data-model]: API key via X-API-KEY header with 403 on invalid/missing — simple auth sufficient for single-household app
 - [Phase 01-foundation-and-data-model]: Tailwind 4 with @tailwindcss/vite plugin — matches RESEARCH.md recommendation
+- [Phase 01-foundation-and-data-model]: Budget.month stored as Date (first of month) not String — enables index and range queries without parsing
+- [Phase 01-foundation-and-data-model]: Transaction.category_id added as nullable FK to Category — avoids join table and future ALTER TABLE migration
+- [Phase 01-foundation-and-data-model]: CategoryRule.priority (Integer) added for deterministic multi-rule categorisation matching
+- [Phase 01-foundation-and-data-model]: ImportBatch omits SoftDeleteMixin — file import history is an audit trail, only hard-deleted
 
 ### Pending Todos
 
@@ -90,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-01T14:11:43.464Z
-Stopped at: Completed 01-foundation-and-data-model/01-01-PLAN.md
+Last session: 2026-04-01T14:16:32.843Z
+Stopped at: Completed 01-foundation-and-data-model/01-02-PLAN.md
 Resume file: None

@@ -44,7 +44,7 @@ All decisions made here cannot be retrofitted without rewriting the data model.
      is wired to the database
 **Plans**: 3 plans
 - [x] 01-01-PLAN.md — Project scaffold & backend infrastructure
-- [ ] 01-02-PLAN.md — Database foundation & core models
+- [x] 01-02-PLAN.md — Database foundation & core models
 - [ ] 01-03-PLAN.md — Migrations & API health verification
 
 ### Phase 2: PDF Ingestion and Account Management
@@ -129,7 +129,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation and Data Model | 1/3 | In Progress|  |
+| 1. Foundation and Data Model | 2/3 | In Progress|  |
 | 2. PDF Ingestion and Account Management | 0/TBD | Not started | - |
 | 3. Transaction Management and Categorisation | 0/TBD | Not started | - |
 | 4. Budgeting and Reporting | 0/TBD | Not started | - |
