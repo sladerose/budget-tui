@@ -36,14 +36,15 @@ def _find_project_root() -> pathlib.Path:
     import subprocess
 
     try:
+        tests_dir = pathlib.Path(__file__).parent
         common_dir = subprocess.check_output(
             ["git", "rev-parse", "--git-common-dir"],
-            cwd=pathlib.Path(__file__).parent,
+            cwd=tests_dir,
             text=True,
             stderr=subprocess.DEVNULL,
         ).strip()
-        # common_dir is the .git directory; its parent is the project root
-        return pathlib.Path(common_dir).resolve().parent
+        # common_dir may be relative to tests_dir — resolve from there
+        return (tests_dir / common_dir).resolve().parent
     except Exception:
         # Fallback: 3 levels up from tests/ (only works in non-worktree layout)
         return pathlib.Path(__file__).resolve().parent.parent.parent

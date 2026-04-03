@@ -9,7 +9,7 @@ last_activity: 2026-04-03
 progress:
   total_phases: 5
   completed_phases: 1
-  total_plans: 3
+  total_plans: 4
   completed_plans: 3
   percent: 0
 ---
@@ -21,7 +21,7 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-01)
 
 **Core value:** Upload our PDF statements and immediately know where our money went, whether we're on track, and what we actually own — with zero manual data entry.
-**Current focus:** Phase 01 — foundation-and-data-model
+**Current focus:** Phase 02 — pdf-ingestion-and-account-management
 
 ## Current Position
 

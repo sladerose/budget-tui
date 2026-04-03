@@ -126,3 +126,15 @@ None - no external service configuration required. Backend runs with `uv run uvi
 ---
 *Phase: 01-foundation-and-data-model*
 *Completed: 2026-04-01*
+
+## Self-Check: PASSED
+
+- backend/app/main.py: FOUND
+- backend/app/core/config.py: FOUND
+- backend/app/api/deps.py: FOUND
+- frontend/package.json: FOUND
+- frontend/vite.config.ts: FOUND
+- .planning/phases/01-foundation-and-data-model/01-01-SUMMARY.md: FOUND
+- Commit 8d34520 (backend init): FOUND
+- Commit e050b01 (settings + security): FOUND
+- Commit 1516dfb (frontend scaffold): FOUND
