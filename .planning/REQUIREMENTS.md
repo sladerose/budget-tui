@@ -7,19 +7,19 @@
 
 ### Import
 
-- [ ] **IMPT-01**: User can upload a PDF bank statement for any supported bank
+- [x] **IMPT-01**: User can upload a PDF bank statement for any supported bank
 - [x] **IMPT-02**: System extracts transactions (date, description, amount, type) from uploaded PDF
-- [ ] **IMPT-03**: System detects and skips duplicate transactions on re-upload of the same or overlapping statement
+- [x] **IMPT-03**: System detects and skips duplicate transactions on re-upload of the same or overlapping statement
 - [x] **IMPT-04**: System verifies imported totals reconcile against statement opening/closing balance and surfaces any discrepancy to the user
 - [x] **IMPT-05**: System rejects image-only (scanned) PDFs with a clear error message
 
 ### Accounts
 
-- [ ] **ACCT-01**: User can create and manage transaction accounts (cheque, savings)
-- [ ] **ACCT-02**: User can view current balance per account (updated on each statement import)
-- [ ] **ACCT-03**: User can view all accounts in a unified household view
-- [ ] **ACCT-04**: User can create and manage loan accounts (home loan, vehicle finance)
-- [ ] **ACCT-05**: Loan accounts display outstanding balance sourced from the most recent statement
+- [x] **ACCT-01**: User can create and manage transaction accounts (cheque, savings)
+- [x] **ACCT-02**: User can view current balance per account (updated on each statement import)
+- [x] **ACCT-03**: User can view all accounts in a unified household view
+- [x] **ACCT-04**: User can create and manage loan accounts (home loan, vehicle finance)
+- [x] **ACCT-05**: Loan accounts display outstanding balance sourced from the most recent statement
 
 ### Transactions
 
@@ -95,16 +95,16 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| IMPT-01 | Phase 2 | Pending |
+| IMPT-01 | Phase 2 | Complete |
 | IMPT-02 | Phase 2 | Complete |
-| IMPT-03 | Phase 2 | Pending |
+| IMPT-03 | Phase 2 | Complete |
 | IMPT-04 | Phase 2 | Complete |
 | IMPT-05 | Phase 2 | Complete |
-| ACCT-01 | Phase 2 | Pending |
-| ACCT-02 | Phase 2 | Pending |
-| ACCT-03 | Phase 2 | Pending |
-| ACCT-04 | Phase 2 | Pending |
-| ACCT-05 | Phase 2 | Pending |
+| ACCT-01 | Phase 2 | Complete |
+| ACCT-02 | Phase 2 | Complete |
+| ACCT-03 | Phase 2 | Complete |
+| ACCT-04 | Phase 2 | Complete |
+| ACCT-05 | Phase 2 | Complete |
 | TRAN-01 | Phase 3 | Pending |
 | TRAN-02 | Phase 3 | Pending |
 | TRAN-03 | Phase 3 | Pending |
