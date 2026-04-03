@@ -64,8 +64,11 @@ parser pattern in place from the first parser written.
      equals the closing balance, and surfaces any discrepancy to the user
   5. User can view all accounts (transaction accounts, savings, loan accounts) in a
      unified household list with the balance updated from the most recent import
-**Plans**: 1 of TBD complete
+**Plans**: 4 plans
 - [x] 02-01-PLAN.md — Bank adapter interface and FNB parser (completed 2026-04-03)
+- [ ] 02-02-PLAN.md — Backend services, repositories, and API routes (accounts + import)
+- [ ] 02-03-PLAN.md — Account list page and Add Account dialog (React frontend)
+- [ ] 02-04-PLAN.md — Upload Statement modal and import result display (React frontend)
 **UI hint**: yes
 
 ### Phase 3: Transaction Management and Categorisation
@@ -131,7 +134,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation and Data Model | 3/3 | Complete   | 2026-04-01 |
-| 2. PDF Ingestion and Account Management | 0/TBD | Not started | - |
+| 2. PDF Ingestion and Account Management | 1/4 | In progress | - |
 | 3. Transaction Management and Categorisation | 0/TBD | Not started | - |
 | 4. Budgeting and Reporting | 0/TBD | Not started | - |
 | 5. Loan Tracking and Amortisation | 0/TBD | Not started | - |
