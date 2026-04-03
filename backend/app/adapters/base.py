@@ -87,16 +87,23 @@ def is_scanned_pdf(pdf_bytes: bytes) -> bool:
 
     Detection heuristic: total extractable character count across all pages
     is less than 100 characters.  Short-circuits as soon as 100 chars are found.
+
+    Also returns True if the bytes are not a valid PDF at all (e.g. corrupt
+    or non-PDF content), since such files cannot be text-extracted.
     """
     import pdfplumber  # local import to keep dependency optional at module level
 
     total_chars = 0
-    with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
-        for page in pdf.pages:
-            text = page.extract_text() or ""
-            total_chars += len(text)
-            if total_chars >= 100:
-                return False
+    try:
+        with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+            for page in pdf.pages:
+                text = page.extract_text() or ""
+                total_chars += len(text)
+                if total_chars >= 100:
+                    return False
+    except Exception:
+        # Non-PDF bytes or corrupt PDF — treat as unreadable/scanned
+        return True
     return True
 
 

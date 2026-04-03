@@ -19,7 +19,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker, with_loader_criteria
 
 from app.core.config import settings
-from app.db.base_class import SoftDeleteMixin
+from app.db.base_class import Base, SoftDeleteMixin
 
 # ---------------------------------------------------------------------------
 # Engine & Session factory
@@ -65,18 +65,28 @@ def set_sqlite_pragma(dbapi_connection, connection_record):
 # ---------------------------------------------------------------------------
 
 
+def _soft_delete_criteria(cls):
+    """Return the soft-delete WHERE clause for a mapped class."""
+    return cls.deleted_at == None  # noqa: E711
+
+
 @event.listens_for(Session, "do_orm_execute")
 def _add_soft_delete_filter(execute_state):
     if execute_state.is_select and not execute_state.execution_options.get(
         "include_deleted", False
     ):
-        execute_state.statement = execute_state.statement.options(
-            with_loader_criteria(
-                SoftDeleteMixin,
-                lambda cls: cls.deleted_at == None,  # noqa: E711
-                include_subclasses=True,
-            )
-        )
+        # Apply a per-class with_loader_criteria for every mapped class that
+        # inherits SoftDeleteMixin.  Using the mixin class directly as the
+        # entity_or_base argument does not work in SQLAlchemy 2.0 when the
+        # mixin is not itself a mapped entity.
+        options = []
+        for mapper in Base.registry.mappers:
+            if issubclass(mapper.class_, SoftDeleteMixin):
+                options.append(
+                    with_loader_criteria(mapper.class_, _soft_delete_criteria)
+                )
+        if options:
+            execute_state.statement = execute_state.statement.options(*options)
 
 
 # ---------------------------------------------------------------------------
