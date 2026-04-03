@@ -64,7 +64,8 @@ parser pattern in place from the first parser written.
      equals the closing balance, and surfaces any discrepancy to the user
   5. User can view all accounts (transaction accounts, savings, loan accounts) in a
      unified household list with the balance updated from the most recent import
-**Plans**: TBD
+**Plans**: 1 of TBD complete
+- [x] 02-01-PLAN.md — Bank adapter interface and FNB parser (completed 2026-04-03)
 **UI hint**: yes
 
 ### Phase 3: Transaction Management and Categorisation
