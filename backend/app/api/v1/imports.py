@@ -10,6 +10,7 @@ from __future__ import annotations
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from fastapi.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
 
 from app.adapters.base import DuplicateFileError, ScannedPDFError, UnsupportedBankError
@@ -32,7 +33,9 @@ async def upload_statement(
     pdf_bytes = await file.read()
 
     try:
-        result = ImportService(db).import_pdf(account_id, file.filename or "", pdf_bytes)
+        result = await run_in_threadpool(
+            ImportService(db).import_pdf, account_id, file.filename or "", pdf_bytes
+        )
     except ScannedPDFError:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,

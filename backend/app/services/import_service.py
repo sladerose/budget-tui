@@ -29,6 +29,7 @@ from app.repository.import_batch_repo import ImportBatchRepository
 from app.repository.snapshot_repo import SnapshotRepository
 from app.repository.transaction_repo import TransactionRepository
 from app.schemas.imports import ImportResult
+from app.services.categorization_service import CategorizationService
 
 
 class ImportService:
@@ -38,6 +39,7 @@ class ImportService:
         self._transaction_repo = TransactionRepository(db)
         self._import_batch_repo = ImportBatchRepository(db)
         self._snapshot_repo = SnapshotRepository(db)
+        self._categorization_service = CategorizationService(db)
 
     def import_pdf(
         self, account_id: UUID, filename: str, pdf_bytes: bytes
@@ -85,7 +87,8 @@ class ImportService:
             dedup_hash = self._compute_dedup_hash(account_id, txn)
             sp = self.db.begin_nested()
             try:
-                self._transaction_repo.create(account_id, batch.id, txn, dedup_hash)
+                transaction = self._transaction_repo.create(account_id, batch.id, txn, dedup_hash)
+                self._categorization_service.apply_rules_to_transaction(transaction)
                 sp.commit()
                 added += 1
             except IntegrityError:

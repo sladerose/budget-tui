@@ -8,6 +8,8 @@ Design constraints (from D-08, D-14, PITFALLS.md):
   - batch_id: FK to ImportBatch for full audit trail
 """
 
+from __future__ import annotations
+
 import enum
 import uuid
 
@@ -57,12 +59,16 @@ class Transaction(Base, TimestampMixin, SoftDeleteMixin):
         String(64), nullable=False, unique=True, index=True
     )
 
-    # --- Category (nullable — set during categorisation phase) ---
     category_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid(as_uuid=True),
         ForeignKey("category.id", ondelete="SET NULL"),
         nullable=True,
         index=True,
+    )
+
+    # --- Relationships ---
+    splits: Mapped[list["TransactionSplit"]] = relationship(
+        back_populates="transaction", cascade="all, delete-orphan"
     )
 
     __table_args__ = (

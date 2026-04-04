@@ -23,3 +23,4 @@ class Account(Base, TimestampMixin, SoftDeleteMixin):
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     type: Mapped[AccountType] = mapped_column(nullable=False)
     institution: Mapped[str] = mapped_column(String(255), nullable=False)
+    balance_cents: Mapped[int] = mapped_column(default=0)

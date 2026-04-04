@@ -1,5 +1,6 @@
 import { Trash2 } from 'lucide-react';
 import type { AccountRead } from '@/api/accounts';
+import { formatZAR } from '@/lib/utils';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -19,16 +20,6 @@ interface AccountCardProps {
   account: AccountRead;
   onDelete: (id: string) => void;
   onUpload: (account: AccountRead) => void;
-}
-
-function formatZAR(cents: number | null): string {
-  if (cents === null) return 'No imports yet';
-  const rands = cents / 100;
-  // Format with 2 decimal places, no built-in grouping
-  const [intPart, decPart] = rands.toFixed(2).split('.');
-  // Insert spaces as thousands separator
-  const intFormatted = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  return `R ${intFormatted}.${decPart}`;
 }
 
 function formatLastImport(dateStr: string | null): string {

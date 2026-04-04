@@ -16,12 +16,12 @@ export interface AccountCreate {
 }
 
 export async function listAccounts(): Promise<AccountRead[]> {
-  const { data } = await apiClient.get<AccountRead[]>('/api/v1/accounts');
+  const { data } = await apiClient.get<AccountRead[]>('/api/v1/accounts/');
   return data;
 }
 
 export async function createAccount(payload: AccountCreate): Promise<AccountRead> {
-  const { data } = await apiClient.post<AccountRead>('/api/v1/accounts', payload);
+  const { data } = await apiClient.post<AccountRead>('/api/v1/accounts/', payload);
   return data;
 }
 

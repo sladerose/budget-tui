@@ -4,6 +4,7 @@ import { listAccounts, deleteAccount } from '@/api/accounts';
 import type { AccountRead } from '@/api/accounts';
 import { AccountCard } from '@/components/AccountCard';
 import { AccountForm } from '@/components/AccountForm';
+import { ImportForm } from '@/components/ImportForm';
 import { Button } from '@/components/ui/button';
 
 const GROUPS: { label: string; type: AccountRead['type'] }[] = [
@@ -28,9 +29,6 @@ export function AccountsPage() {
       void queryClient.invalidateQueries({ queryKey: ['accounts'] });
     },
   });
-
-  // Suppress unused variable warning — uploadTarget will be used by 02-04
-  void uploadTarget;
 
   if (isLoading) {
     return (
@@ -113,6 +111,13 @@ export function AccountsPage() {
         open={addOpen}
         onOpenChange={setAddOpen}
         onSuccess={() => setAddOpen(false)}
+      />
+
+      <ImportForm
+        account={uploadTarget}
+        open={uploadTarget !== null}
+        onOpenChange={(open) => { if (!open) setUploadTarget(null); }}
+        onSuccess={() => queryClient.invalidateQueries({ queryKey: ['accounts'] })}
       />
     </div>
   );
