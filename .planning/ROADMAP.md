@@ -17,7 +17,7 @@ phase delivers a coherent, independently verifiable capability before the next b
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation and Data Model** - Project scaffold, database schema, and all foundational constraints established before any feature code is written (completed 2026-04-01)
-- [ ] **Phase 2: PDF Ingestion and Account Management** - Working PDF upload pipeline for all household accounts; transactions land in the database correctly
+- [x] **Phase 2: PDF Ingestion and Account Management** - Working PDF upload pipeline for all household accounts; transactions land in the database correctly (completed 2026-04-04)
 - [ ] **Phase 3: Transaction Management and Categorisation** - Full transaction workflow including viewing, filtering, manual assignment, auto-categorisation rules, and interest/principal split
 - [ ] **Phase 4: Budgeting and Reporting** - Spending by category, budget vs actual, income vs expenses, and net worth views that make the app a genuine spreadsheet replacement
 - [ ] **Phase 5: Loan Tracking and Amortisation** - Outstanding loan balances over time, amortisation schedules, payoff date projection, and extra-repayment scenarios
@@ -66,9 +66,9 @@ parser pattern in place from the first parser written.
      unified household list with the balance updated from the most recent import
 **Plans**: 4 plans
 - [x] 02-01-PLAN.md — Bank adapter interface and FNB parser (completed 2026-04-03)
-- [x] 02-02-PLAN.md — Backend services, repositories, and API routes (accounts + import)
-- [ ] 02-03-PLAN.md — Account list page and Add Account dialog (React frontend)
-- [ ] 02-04-PLAN.md — Upload Statement modal and import result display (React frontend)
+- [x] 02-02-PLAN.md — Backend services, repositories, and API routes (accounts + import) (completed 2026-04-03)
+- [x] 02-03-PLAN.md — Account list page and Add Account dialog (React frontend) (completed 2026-04-03)
+- [x] 02-04-PLAN.md — Upload Statement modal and import result display (React frontend) (completed 2026-04-04)
 **UI hint**: yes
 
 ### Phase 3: Transaction Management and Categorisation
@@ -134,7 +134,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation and Data Model | 3/3 | Complete   | 2026-04-01 |
-| 2. PDF Ingestion and Account Management | 2/3 | In Progress|  |
+| 2. PDF Ingestion and Account Management | 4/4 | Complete   | 2026-04-04 |
 | 3. Transaction Management and Categorisation | 0/TBD | Not started | - |
 | 4. Budgeting and Reporting | 0/TBD | Not started | - |
 | 5. Loan Tracking and Amortisation | 0/TBD | Not started | - |

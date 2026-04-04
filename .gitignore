@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+*.db.old
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Sensitive data
+FNB Bank Statements/
+*.pdf
+
+# OS
+.DS_Store
+Thumbs.db
+
+# GSD worktrees (repo copies created during parallel execution)
+.claude/worktrees/
+
+# IDE
+.idea/
+.vscode/
+*.swp
