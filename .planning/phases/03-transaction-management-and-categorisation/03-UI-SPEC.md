@@ -55,13 +55,14 @@ All sizes are from the system-ui stack. The project uses Tailwind utility classe
 | Body | 14px (`text-sm`) | 400 (normal) | 1.5 |
 | Label / table cell | 14px (`text-sm`) | 400 (normal) | 1.5 |
 | Heading (page title) | 30px (`text-3xl`) | 700 (bold) | 1.2 |
-| Subheading / section label | 16px (`text-base`) | 500 (medium) | 1.4 |
+| Subheading / section label | 16px (`text-base`) | 400 (normal) | 1.4 |
 
 Notes:
 - Page titles use `text-3xl font-bold tracking-tight` — consistent with existing TransactionsPage heading
 - Muted descriptive text under headings: `text-sm text-muted-foreground`
 - Amount values in the transaction table: `font-bold tabular-nums` (existing pattern — preserve)
-- Split sub-row labels ("Interest", "Principal"): `text-sm text-muted-foreground font-medium`
+- Split sub-row labels ("Interest", "Principal"): `text-sm text-muted-foreground`
+- Subheading hierarchy is conveyed by size difference (16px vs 14px body) — weight 500 is not used; two weights only: 400 and 700
 
 ---
 
@@ -179,8 +180,8 @@ New component to add via `npx shadcn add sonner`:
 3. Priority (numeric, right-aligned, `text-muted-foreground`)
 4. Actions (Edit / Delete icons, right-aligned)
 
-- Edit: `Pencil` icon button, `variant="ghost"` size `sm`, triggers inline editing on the row
-- Delete: `Trash2` icon button, `variant="ghost"` size `sm text-destructive hover:text-destructive`, opens AlertDialog
+- Edit: `Pencil` icon button, `variant="ghost"` size `sm`, `aria-label="Edit rule"`, triggers inline editing on the row
+- Delete: `Trash2` icon button, `variant="ghost"` size `sm text-destructive hover:text-destructive`, `aria-label="Delete rule"`, opens AlertDialog
 
 **Priority visibility:** Show priority column in the table — it is necessary context when users debug rule ordering conflicts.
 
