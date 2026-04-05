@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Phase 3 completed
-last_updated: "2026-04-05T10:00:00.000Z"
+stopped_at: Phase 4 implementation complete — awaiting GSD close
+last_updated: "2026-04-05T10:15:00.000Z"
 last_activity: 2026-04-05
 progress:
   total_phases: 5
-  completed_phases: 3
-  total_plans: 11
-  completed_plans: 11
-  percent: 100
+  completed_phases: 4
+  total_plans: 12
+  completed_plans: 12
+  percent: 80
 ---
 
 # Project State
@@ -21,22 +21,32 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-01)
 
 **Core value:** Upload our PDF statements and immediately know where our money went, whether we're on track, and what we actually own — with zero manual data entry.
-**Current focus:** Phase 04 — budgeting-and-reporting
+**Current focus:** Phase 05 — loan-tracking-and-amortisation
 
 ## Current Position
 
-Phase: 04 (budgeting-and-reporting) — PLANNING
-Plan: 0 of TBD
-Status: Ready to plan
+Phase: 04 (budgeting-and-reporting) — IMPLEMENTATION COMPLETE, NOT YET GSD-CLOSED
+Plan: All success criteria met — run `/gsd-complete-milestone` to archive
+Status: Ready to close Phase 4 and plan Phase 5
 Last activity: 2026-04-05
+Last commit: 6295ddd — feat(phase4): implement historical cash flow and category trend charts
 
-Progress: [▓▓▓░░░░░░░] 38.5%
+Progress: [▓▓▓▓▓▓▓▓░░] 80%
+
+## Resumption Instructions
+
+To resume on another device (after git sync):
+
+1. `cd backend && uv run alembic upgrade head`  ← should be a no-op, last migration: 73ac8df33143
+2. `uv run uvicorn app.main:app --reload --port 8000`
+3. `cd ../frontend && npm run dev`
+4. Run `/gsd-complete-milestone` to archive Phase 4 and begin Phase 5 planning
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 11
+- Total plans completed: 12
 - Average duration: —
 - Total execution time: 0 hours
 
@@ -47,6 +57,7 @@ Progress: [▓▓▓░░░░░░░] 38.5%
 | 01 | 3 | - | - |
 | 02 | 4 | - | - |
 | 03 | 4 | - | - |
+| 04 | 1 | - | - |
 
 **Recent Trend:**
 
@@ -79,6 +90,15 @@ Recent decisions affecting current work:
 - Roadmap: Loan tracking (Phase 5) placed last — depends on accounts (Phase 2), correct
   transaction splits (Phase 3), and net worth (Phase 4) all being in place first
 
+- [Phase 04-budgeting-and-reporting]: Historical reporting endpoints accept a `months`
+  parameter defaulting to 6 (cash flow history) or 12 (net worth history) for consistent depth
+
+- [Phase 04-budgeting-and-reporting]: Pie chart slices are clickable — selecting a slice
+  auto-sets the Category Trends chart for that category (linked UX without extra navigation)
+
+- [Phase 04-budgeting-and-reporting]: Recharts Formatter<ValueType> typing requires
+  eslint-disable @typescript-eslint/no-explicit-any — known Recharts v2 limitation
+
 - [Phase 01-foundation-and-data-model]: Used uv for Python dependency management — fast, lockfile-based, no virtualenv sprawl
 - [Phase 01-foundation-and-data-model]: API key via X-API-KEY header with 403 on invalid/missing — simple auth sufficient for single-household app
 - [Phase 01-foundation-and-data-model]: Tailwind 4 with @tailwindcss/vite plugin — matches RESEARCH.md recommendation
@@ -98,20 +118,19 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-None yet.
+None.
 
 ### Blockers/Concerns
-
-- Phase 2 (PDF Ingestion): Per-institution parsers require real bank PDF statements from
-  the household's actual banks before Phase 2 planning can be finalised. Gather statements
-  before running /gsd:plan-phase 2.
 
 - Phase 5 (Loans): Day-count convention and compounding frequency for the specific home
   loan and vehicle finance products in use must be verified against loan documents before
   Phase 5 planning. Research flag noted in research/SUMMARY.md.
 
+  Note: LoanProjectionPage.tsx is already built and functional (balance chart, amortisation
+  schedule, what-if slider, interest-saved calculator). Phase 5 will validate and extend it.
+
 ## Session Continuity
 
-Last session: 2026-04-04T18:47:17.874Z
-Stopped at: Phase 3 UI-SPEC approved
-Resume file: .planning/phases/03-transaction-management-and-categorisation/03-UI-SPEC.md
+Last session: 2026-04-05T10:15:00.000Z
+Stopped at: Phase 4 implementation complete — commit 6295ddd on master
+Resume file: .planning/phases/04-budgeting-and-reporting/HANDOFF.md
