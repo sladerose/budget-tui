@@ -19,8 +19,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation and Data Model** - Project scaffold, database schema, and all foundational constraints established before any feature code is written (completed 2026-04-01)
 - [x] **Phase 2: PDF Ingestion and Account Management** - Working PDF upload pipeline for all household accounts; transactions land in the database correctly (completed 2026-04-04)
 - [x] **Phase 3: Transaction Management and Categorisation** - Full transaction workflow including viewing, filtering, manual assignment, auto-categorisation rules, and interest/principal split (completed 2026-04-04)
-- [ ] **Phase 4: Budgeting and Reporting**
- - Spending by category, budget vs actual, income vs expenses, and net worth views that make the app a genuine spreadsheet replacement
+- [ ] **Phase 4: Budgeting and Reporting** - Spending by category, budget vs actual, income vs expenses, and net worth views that make the app a genuine spreadsheet replacement (in progress)
 - [ ] **Phase 5: Loan Tracking and Amortisation** - Outstanding loan balances over time, amortisation schedules, payoff date projection, and extra-repayment scenarios
 
 ## Phase Details
@@ -141,5 +140,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 1. Foundation and Data Model | 3/3 | Complete   | 2026-04-01 |
 | 2. PDF Ingestion and Account Management | 4/4 | Complete   | 2026-04-04 |
 | 3. Transaction Management and Categorisation | 4/4 | Complete   | 2026-04-05 |
-| 4. Budgeting and Reporting | 0/TBD | Not started | - |
+| 4. Budgeting and Reporting | 1/1 | In Progress | - |
 | 5. Loan Tracking and Amortisation | 0/TBD | Not started | - |
