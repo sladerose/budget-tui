@@ -5,7 +5,9 @@ import type { AccountRead } from '@/api/accounts';
 import { AccountCard } from '@/components/AccountCard';
 import { AccountForm } from '@/components/AccountForm';
 import { ImportForm } from '@/components/ImportForm';
+import { BulkImportModal } from '@/components/BulkImportModal';
 import { Button } from '@/components/ui/button';
+import { Upload } from 'lucide-react';
 
 const GROUPS: { label: string; type: AccountRead['type'] }[] = [
   { label: 'Transaction Accounts', type: 'CHEQUE' },
@@ -16,6 +18,7 @@ const GROUPS: { label: string; type: AccountRead['type'] }[] = [
 export function AccountsPage() {
   const queryClient = useQueryClient();
   const [addOpen, setAddOpen] = useState(false);
+  const [bulkOpen, setBulkOpen] = useState(false);
   const [uploadTarget, setUploadTarget] = useState<AccountRead | null>(null);
 
   const { data: accounts, isLoading, isError, refetch } = useQuery({
@@ -70,7 +73,13 @@ export function AccountsPage() {
     <div className="max-w-[768px] mx-auto px-8 py-8">
       <div className="flex justify-between items-center mb-4">
         <h1 className="text-xl font-semibold">Accounts</h1>
-        <Button onClick={() => setAddOpen(true)}>Add Account</Button>
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={() => setBulkOpen(true)}>
+            <Upload className="size-4 mr-2" />
+            Bulk Import
+          </Button>
+          <Button onClick={() => setAddOpen(true)}>Add Account</Button>
+        </div>
       </div>
 
       {isEmpty ? (
@@ -118,6 +127,11 @@ export function AccountsPage() {
         open={uploadTarget !== null}
         onOpenChange={(open) => { if (!open) setUploadTarget(null); }}
         onSuccess={() => queryClient.invalidateQueries({ queryKey: ['accounts'] })}
+      />
+
+      <BulkImportModal
+        open={bulkOpen}
+        onOpenChange={setBulkOpen}
       />
     </div>
   );
