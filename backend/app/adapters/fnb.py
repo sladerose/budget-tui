@@ -174,6 +174,13 @@ class FNBAdapter(BankAdapter):
         """Return True if the page text looks like an FNB statement."""
         return "FNB" in first_page_text and "Statement Period" in first_page_text
 
+    def get_account_identifier(self, first_page_text: str) -> str | None:
+        """Extract the FNB account number from the statement header."""
+        m = re.search(r"(?:Account|Account Number)\s*:\s*(\d+)", first_page_text)
+        if m:
+            return m.group(1)
+        return None
+
     # ------------------------------------------------------------------
     # parse
     # ------------------------------------------------------------------

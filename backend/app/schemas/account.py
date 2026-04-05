@@ -43,6 +43,7 @@ class AccountRead(BaseModel):
     name: str
     type: AccountType
     institution: str
+    account_identifier: str | None = None
     balance_cents: int | None = None
     last_import_date: date | None = None
 
@@ -54,5 +55,13 @@ class AccountListItem(BaseModel):
     name: str
     type: AccountType
     institution: str
+    account_identifier: str | None = None
     balance_cents: int | None = None
     last_import_date: date | None = None
+
+
+class AccountUpdate(BaseModel):
+    name: str | None = None
+    type: AccountType | None = None
+    institution: str | None = None
+    account_identifier: str | None = None

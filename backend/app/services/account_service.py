@@ -12,7 +12,7 @@ from app.models.account import Account
 from app.repository.account_repo import AccountRepository
 from app.repository.import_batch_repo import ImportBatchRepository
 from app.repository.snapshot_repo import SnapshotRepository
-from app.schemas.account import AccountCreate
+from app.schemas.account import AccountCreate, AccountUpdate
 
 
 class AccountService:
@@ -27,6 +27,13 @@ class AccountService:
         account = self._account_repo.create(data)
         self.db.commit()
         return account
+
+    def update(self, account_id: UUID, data: AccountUpdate) -> Account:
+        """Update an existing account and commit."""
+        account = self._account_repo.get_or_404(account_id)
+        updated_account = self._account_repo.update(account, data)
+        self.db.commit()
+        return updated_account
 
     def list_with_balances(self) -> list[dict]:
         """Return all accounts with their latest balance and last import date."""

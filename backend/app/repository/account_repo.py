@@ -11,7 +11,7 @@ from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.models.account import Account
-from app.schemas.account import AccountCreate
+from app.schemas.account import AccountCreate, AccountUpdate
 
 
 class AccountRepository:
@@ -26,6 +26,14 @@ class AccountRepository:
             institution=data.institution,
         )
         self.db.add(account)
+        self.db.flush()
+        return account
+
+    def update(self, account: Account, data: AccountUpdate) -> Account:
+        """Update existing Account record with partial data."""
+        update_data = data.model_dump(exclude_unset=True)
+        for field, value in update_data.items():
+            setattr(account, field, value)
         self.db.flush()
         return account
 

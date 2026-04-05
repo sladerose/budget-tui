@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import api_key_auth
 from app.db.session import get_db
-from app.schemas.account import AccountCreate, AccountRead
+from app.schemas.account import AccountCreate, AccountRead, AccountUpdate
 from app.services.account_service import AccountService
 
 router = APIRouter(prefix="/api/v1/accounts", tags=["accounts"])
@@ -35,9 +35,25 @@ def create_account(
         name=account.name,
         type=account.type,
         institution=account.institution,
+        account_identifier=account.account_identifier,
         balance_cents=None,
         last_import_date=None,
     )
+
+
+@router.patch("/{account_id}", response_model=AccountRead)
+def update_account(
+    account_id: UUID,
+    data: AccountUpdate,
+    db: Session = Depends(get_db),
+    _: str = Depends(api_key_auth),
+) -> AccountRead:
+    """Update an existing bank account."""
+    account = AccountService(db).update(account_id, data)
+    # Re-fetch balances for consistent response
+    all_accounts = AccountService(db).list_with_balances()
+    account_data = next(a for a in all_accounts if a["id"] == account.id)
+    return AccountRead(**account_data)
 
 
 @router.get("/", response_model=list[AccountRead])

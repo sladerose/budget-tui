@@ -75,6 +75,10 @@ class BankAdapter(ABC):
     def parse(self, pdf_bytes: bytes) -> ParsedStatement:
         """Parse the PDF bytes and return a ParsedStatement."""
 
+    @abstractmethod
+    def get_account_identifier(self, first_page_text: str) -> str | None:
+        """Extract the account number or other unique identifier from the PDF header."""
+
 
 # ---------------------------------------------------------------------------
 # Shared helpers

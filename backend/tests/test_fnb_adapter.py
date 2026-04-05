@@ -236,3 +236,20 @@ class TestFNBAdapter:
             f"{result.opening_balance_cents} + {credits} - {debits} = {reconciled}, "
             f"expected {result.closing_balance_cents}"
         )
+
+    # ------------------------------------------------------------------
+    # Test 12: get_account_identifier extracts account number
+    # ------------------------------------------------------------------
+
+    def test_get_account_identifier_fnb(self, stmt_41_bytes):
+        """FNBAdapter.get_account_identifier() must extract the account number."""
+        import io
+
+        with pdfplumber.open(io.BytesIO(stmt_41_bytes)) as pdf:
+            first_page_text = pdf.pages[0].extract_text() or ""
+
+        adapter = FNBAdapter()
+        identifier = adapter.get_account_identifier(first_page_text)
+        assert identifier is not None, "Failed to extract account identifier"
+        assert identifier.isdigit(), f"Account identifier should be digits, got {identifier!r}"
+        assert len(identifier) >= 10, f"FNB account number should be at least 10 digits, got {identifier!r}"
