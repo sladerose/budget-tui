@@ -17,6 +17,7 @@ from app.models.budget import Budget  # noqa: F401
 from app.models.category import Category  # noqa: F401
 from app.models.category_rule import CategoryRule  # noqa: F401
 from app.models.import_batch import ImportBatch  # noqa: F401
+from app.models.loan import Loan  # noqa: F401
 from app.models.snapshot import AccountSnapshot  # noqa: F401
 from app.models.transaction import Transaction  # noqa: F401
 from app.models.transaction_split import TransactionSplit  # noqa: F401
