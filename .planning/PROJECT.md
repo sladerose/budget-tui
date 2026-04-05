@@ -4,6 +4,15 @@
 
 A personal budgeting platform for a couple managing pooled household finances. It ingests PDF bank statements from multiple accounts, automatically parses and categorises transactions, and surfaces spending insights, budget tracking, and net worth over time — replacing a manual spreadsheet.
 
+## Current Milestone: v1.1 Ingestion & Lifecycle
+
+**Goal:** Streamline the data entry process and data completeness tracking for household accounts.
+
+**Target features:**
+- **Bulk Upload**: Select and process multiple PDF statements in a single session.
+- **Fail-Safe Ingestion**: Sequential processing with error reporting and carry-on.
+- **Missing Month Tracker**: Visual gap detection for account statement history.
+
 ## Core Value
 
 Upload our PDF statements and immediately know where our money went, whether we're on track, and what we actually own — with zero manual data entry.
@@ -80,9 +89,7 @@ This document evolves at phase transitions and milestone boundaries.
 ---
 ## Current State
 
-**v1.0 Milestone Complete** — Implemented full PDF ingestion pipeline, transaction rules engine, and reporting dashboard (Cash Flow, Net Worth, Budget vs Actual). Shipped on FastAPI + Vite + Tailwind 4 stack.
-
-Next focus: Phase 05 — Advanced Loan Tracking.
+**Milestone v1.1 Started** — Refining requirements for Bulk Upload and Lifecycle Tracking. v1.0 (Foundation and Reporting) is shipped and tagged.
 
 ---
-*Last updated: 2026-04-05 after v1.0 milestone completion*
+*Last updated: 2026-04-05 after v1.1 milestone initialization*

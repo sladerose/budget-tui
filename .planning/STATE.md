@@ -18,20 +18,20 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-04-01)
+See: .planning/PROJECT.md (updated 2026-04-05)
 
 **Core value:** Upload our PDF statements and immediately know where our money went, whether we're on track, and what we actually own — with zero manual data entry.
-**Current focus:** Phase 05 — loan-tracking-and-amortisation
+**Current focus:** Phase 05 / Milestone v1.1 Initialisation
 
 ## Current Position
 
-Phase: 04 (budgeting-and-reporting) — IMPLEMENTATION COMPLETE, NOT YET GSD-CLOSED
-Plan: All success criteria met — run `/gsd-complete-milestone` to archive
-Status: Ready to close Phase 4 and plan Phase 5
+Phase: Defining Requirements (Milestone v1.1)
+Plan: —
+Status: Initialising v1.1 Ingestion & Lifecycle
 Last activity: 2026-04-05
-Last commit: 6295ddd — feat(phase4): implement historical cash flow and category trend charts
+Last commit: e2e8fa0 (Milestone v1.0 Archival)
 
-Progress: [▓▓▓▓▓▓▓▓░░] 80%
+Progress: [░░░░░░░░░░] 0% (v1.1)
 
 ## Resumption Instructions
 
