@@ -4,6 +4,7 @@ import { formatZAR } from '@/lib/utils';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { CompletenessTracker } from '@/components/CompletenessTracker';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -54,6 +55,10 @@ export function AccountCard({ account, onDelete, onUpload }: AccountCardProps) {
         <div className="text-sm text-muted-foreground">
           {lastImport}
         </div>
+        <CompletenessTracker
+          accountId={account.id}
+          onGapClick={() => onUpload(account)}
+        />
       </CardContent>
       <CardFooter className="flex justify-end gap-2">
         <Button
