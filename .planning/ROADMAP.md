@@ -4,9 +4,9 @@
 
 Five phases take the project from a correctly-designed data model through to a complete
 household finance replacement for a manual spreadsheet. Phases 1-2 build the foundation
-and data entry loop (upload a PDF, see transactions). Phases 3-4 deliver the insight layer
-(categorise, budget, report). Phase 5 adds loan amortisation and payoff modelling. Each
-phase delivers a coherent, independently verifiable capability before the next begins.
+and data entry loop. Phases 3-4 deliver the insight layer. Phases 5-6 (v1.1) streamline
+bulk ingestion and lifecycle tracking. Phase 7 adds loan amortisation and payoff modelling.
+Each phase delivers a coherent, independently verifiable capability before the next begins.
 
 ## Phases
 
@@ -16,12 +16,13 @@ phase delivers a coherent, independently verifiable capability before the next b
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [x] **Phase 1: Foundation and Data Model** - Project scaffold, database schema, and all foundational constraints established before any feature code is written (completed 2026-04-01)
-- [x] **Phase 2: PDF Ingestion and Account Management** - Working PDF upload pipeline for all household accounts; transactions land in the database correctly (completed 2026-04-04)
-- [x] **Phase 3: Transaction Management and Categorisation** - Full transaction workflow including viewing, filtering, manual assignment, auto-categorisation rules, and interest/principal split (completed 2026-04-04)
-- [x] **Phase 4: Budgeting and Reporting** - Spending by category, budget vs actual, income vs expenses, and net worth views that make the app a genuine spreadsheet replacement (completed 2026-04-05)
-- [ ] **Phase 5: Loan Tracking and Amortisation** - Outstanding loan balances over time, amortisation schedules, payoff date projection, and extra-repayment scenarios
-- [ ] **Phase 5: Loan Tracking and Amortisation** - Outstanding loan balances over time, amortisation schedules, payoff date projection, and extra-repayment scenarios
+- [x] **Phase 1: Foundation and Data Model** - Project scaffold, database schema, and all foundational constraints established (completed 2026-04-01)
+- [x] **Phase 2: PDF Ingestion and Account Management** - Working PDF upload pipeline for all household accounts (completed 2026-04-04)
+- [x] **Phase 3: Transaction Management and Categorisation** - Full transaction workflow, auto-rules, and manual splits (completed 2026-04-04)
+- [x] **Phase 4: Budgeting and Reporting** - Spending by category, budget vs actual, and net worth views (completed 2026-04-05)
+- [ ] **Phase 5: Bulk Ingestion and Error Recovery** - Sequential multi-file upload queue with individual status tracking and fail-safe "carry-on" logic.
+- [ ] **Phase 6: Data Lifecycle and Gap Tracking** - Visual "Completeness Tracker" grid identifying missing statement months and providing quick-upload actions.
+- [ ] **Phase 7: Loan Tracking and Amortisation** - Outstanding loan balances over time, amortisation schedules, payoff date projection, and extra-repayment scenarios.
 
 ## Phase Details
 
@@ -115,32 +116,40 @@ insight the household currently gets from a manual spreadsheet.
 - [x] 04-01-PLAN.md — Budget vs actual dashboard and spending/net worth trends (completed 2026-04-05)
 **UI hint**: yes
 
-### Phase 5: Loan Tracking and Amortisation
-**Goal**: Users can track outstanding loan balances over time and run payoff scenarios —
-with the amortisation model anchored to the statement balance as source of truth so
-locally-computed projections never silently diverge from reality.
+### Phase 5: Bulk Ingestion and Error Recovery
+**Goal**: Users can upload dozens of statements at once, seeing individual progress and handled errors, turning the ingestion process from a chore into a high-speed batch operation.
 **Depends on**: Phase 4
+**Requirements**: BULK-01, BULK-02, BULK-03, BULK-04
+**Success Criteria**:
+  1. User can drag and drop 10+ PDFs into the upload dialog and see them listed in a queue.
+  2. Each file shows a clear status (Success, Duplicate, Error) as it is processed; duplicates do not halt the queue.
+  3. Final summary shows total added across the entire batch.
+
+### Phase 6: Data Lifecycle and Gap Tracking
+**Goal**: Users have a high-level visual "Completeness Map" for every account, ensuring no month is skipped and making it easy to identify and fill gaps.
+**Depends on**: Phase 5
+**Requirements**: GAP-01, GAP-02, GAP-03
+**Success Criteria**:
+  1. Backend API returns a correct map of "Imported" vs "Missing" months for any account.
+  2. Frontend displays a 12-month grid (or similar) per account that clearly highlights missing statement gaps.
+  3. Clicking a "Missing" month opens the upload dialog pre-configured for that account.
+
+### Phase 7: Loan Tracking and Amortisation
+**Goal**: Users can track outstanding loan balances over time and run payoff scenarios anchored to actual statement balances.
+**Depends on**: Phase 6
 **Requirements**: LOAN-01, LOAN-02, LOAN-03, LOAN-04
-**Success Criteria** (what must be TRUE):
-  1. User can view the outstanding balance of each loan account charted over time, with
-     each data point sourced from the imported statement (not locally computed)
-  2. User can view a full amortisation schedule for each loan (balance, interest, and
-     principal per period) projected forward from the most recent known statement balance
-  3. User can see the projected payoff date for each loan based on the current balance,
-     interest rate, and repayment amount — and can enter an extra monthly repayment amount
-     to see how much earlier the loan would be paid off and how much total interest would
-     be saved
-**Plans**: TBD
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation and Data Model | 3/3 | Complete   | 2026-04-01 |
-| 2. PDF Ingestion and Account Management | 4/4 | Complete   | 2026-04-04 |
-| 3. Transaction Management and Categorisation | 4/4 | Complete   | 2026-04-05 |
+| 1. Foundation and Data Model | 3/3 | Complete | 2026-04-01 |
+| 2. PDF Ingestion and Account Management | 4/4 | Complete | 2026-04-04 |
+| 3. Transaction Management and Categorisation | 4/4 | Complete | 2026-04-04 |
 | 4. Budgeting and Reporting | 1/1 | Complete | 2026-04-05 |
-| 5. Loan Tracking and Amortisation | 0/4 | Not started | - |
+| 5. Bulk Ingestion and Error Recovery | 0/2 | Not started | - |
+| 6. Data Lifecycle and Gap Tracking | 0/2 | Not started | - |
+| 7. Loan Tracking and Amortisation | 0/4 | Not started | - |
