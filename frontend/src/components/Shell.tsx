@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { LayoutDashboard, ReceiptText, Settings } from 'lucide-react';
+import { LayoutDashboard, ReceiptText, Settings, ListFilter } from 'lucide-react';
 
 interface NavItemProps {
   to: string;
@@ -54,6 +54,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 label="Transactions" 
                 icon={<ReceiptText className="h-4 w-4" />} 
                 active={location.pathname === '/transactions'} 
+              />
+              <NavItem 
+                to="/rules" 
+                label="Rules" 
+                icon={<ListFilter className="h-4 w-4" />} 
+                active={location.pathname === '/rules'} 
               />
             </nav>
           </div>

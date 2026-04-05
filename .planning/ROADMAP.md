@@ -18,8 +18,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation and Data Model** - Project scaffold, database schema, and all foundational constraints established before any feature code is written (completed 2026-04-01)
 - [x] **Phase 2: PDF Ingestion and Account Management** - Working PDF upload pipeline for all household accounts; transactions land in the database correctly (completed 2026-04-04)
-- [ ] **Phase 3: Transaction Management and Categorisation** - Full transaction workflow including viewing, filtering, manual assignment, auto-categorisation rules, and interest/principal split
-- [ ] **Phase 4: Budgeting and Reporting** - Spending by category, budget vs actual, income vs expenses, and net worth views that make the app a genuine spreadsheet replacement
+- [x] **Phase 3: Transaction Management and Categorisation** - Full transaction workflow including viewing, filtering, manual assignment, auto-categorisation rules, and interest/principal split (completed 2026-04-04)
+- [ ] **Phase 4: Budgeting and Reporting**
+ - Spending by category, budget vs actual, income vs expenses, and net worth views that make the app a genuine spreadsheet replacement
 - [ ] **Phase 5: Loan Tracking and Amortisation** - Outstanding loan balances over time, amortisation schedules, payoff date projection, and extra-repayment scenarios
 
 ## Phase Details
@@ -88,7 +89,11 @@ and manual correction is the exception, not the routine.
      transactions arrive pre-categorised without manual intervention
   4. Loan repayment transactions display an interest component and a principal component
      separately, so the user can see how much of each repayment reduced the balance
-**Plans**: TBD
+**Plans**: 4 plans
+- [x] 03-01-PLAN.md — Category rules and transaction splits backend API (completed 2026-04-04)
+- [x] 03-02-PLAN.md — Frontend API client and toast infrastructure (completed 2026-04-04)
+- [x] 03-03-PLAN.md — Categorisation rules management page (/rules) (completed 2026-04-04)
+- [x] 03-04-PLAN.md — Transactions page enhancements (date filters, load more, loan splits) (completed 2026-04-04)
 **UI hint**: yes
 
 ### Phase 4: Budgeting and Reporting
@@ -135,6 +140,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. Foundation and Data Model | 3/3 | Complete   | 2026-04-01 |
 | 2. PDF Ingestion and Account Management | 4/4 | Complete   | 2026-04-04 |
-| 3. Transaction Management and Categorisation | 0/TBD | Not started | - |
+| 3. Transaction Management and Categorisation | 4/4 | Complete   | 2026-04-05 |
 | 4. Budgeting and Reporting | 0/TBD | Not started | - |
 | 5. Loan Tracking and Amortisation | 0/TBD | Not started | - |

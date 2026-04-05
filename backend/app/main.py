@@ -9,6 +9,8 @@ from app.api.v1.accounts import router as accounts_router
 from app.api.v1.imports import router as imports_router
 from app.api.v1.transactions import router as transactions_router
 from app.api.v1.categories import router as categories_router
+from app.api.v1.category_rules import router as category_rules_router
+from app.api.v1.transaction_splits import router as transaction_splits_router
 from app.core.config import settings
 from app.db.session import get_db
 
@@ -45,3 +47,5 @@ app.include_router(accounts_router)
 app.include_router(imports_router)
 app.include_router(transactions_router)
 app.include_router(categories_router)
+app.include_router(category_rules_router)
+app.include_router(transaction_splits_router)
