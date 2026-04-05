@@ -1,0 +1,73 @@
+﻿{
+  "milestones": [],
+  "phases": [
+    {
+      "number": "1",
+      "name": "Foundation and Data Model",
+      "goal": "The project scaffold and database schema are in place with all foundational",
+      "depends_on": "Nothing (first phase)",
+      "plan_count": 3,
+      "summary_count": 3,
+      "has_context": true,
+      "has_research": true,
+      "disk_status": "complete",
+      "roadmap_complete": true
+    },
+    {
+      "number": "2",
+      "name": "PDF Ingestion and Account Management",
+      "goal": "Users can upload PDF bank statements for all household accounts and have",
+      "depends_on": "Phase 1",
+      "plan_count": 4,
+      "summary_count": 4,
+      "has_context": true,
+      "has_research": true,
+      "disk_status": "complete",
+      "roadmap_complete": true
+    },
+    {
+      "number": "3",
+      "name": "Transaction Management and Categorisation",
+      "goal": "Users can view, filter, search, and categorise all imported transactions ΓÇö with",
+      "depends_on": "Phase 2",
+      "plan_count": 4,
+      "summary_count": 4,
+      "has_context": true,
+      "has_research": true,
+      "disk_status": "complete",
+      "roadmap_complete": true
+    },
+    {
+      "number": "4",
+      "name": "Budgeting and Reporting",
+      "goal": "Users can set monthly category budgets and immediately see whether they are on",
+      "depends_on": "Phase 3",
+      "plan_count": 0,
+      "summary_count": 0,
+      "has_context": false,
+      "has_research": false,
+      "disk_status": "empty",
+      "roadmap_complete": false
+    },
+    {
+      "number": "5",
+      "name": "Loan Tracking and Amortisation",
+      "goal": "Users can track outstanding loan balances over time and run payoff scenarios ΓÇö",
+      "depends_on": "Phase 4",
+      "plan_count": 0,
+      "summary_count": 0,
+      "has_context": false,
+      "has_research": false,
+      "disk_status": "no_directory",
+      "roadmap_complete": false
+    }
+  ],
+  "phase_count": 5,
+  "completed_phases": 3,
+  "total_plans": 11,
+  "total_summaries": 11,
+  "progress_percent": 100,
+  "current_phase": null,
+  "next_phase": "4",
+  "missing_phase_details": null
+}

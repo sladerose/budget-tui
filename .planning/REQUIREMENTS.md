@@ -23,26 +23,26 @@
 
 ### Transactions
 
-- [ ] **TRAN-01**: User can view a list of all transactions with date, description, amount, account, and category
-- [ ] **TRAN-02**: User can manually assign or change the category of any transaction
-- [ ] **TRAN-03**: User can filter transactions by date range, account, and category
-- [ ] **TRAN-04**: User can search transactions by description keyword
-- [ ] **TRAN-05**: System auto-categorises transactions on import using a rules engine (pattern/keyword matching)
-- [ ] **TRAN-06**: User can create, edit, and delete categorisation rules (e.g. "if description contains NETFLIX → Entertainment")
-- [ ] **TRAN-07**: Loan repayments are split into interest expense and principal reduction components
+- [x] **TRAN-01**: User can view a list of all transactions with date, description, amount, account, and category
+- [x] **TRAN-02**: User can manually assign or change the category of any transaction
+- [x] **TRAN-03**: User can filter transactions by date range, account, and category
+- [x] **TRAN-04**: User can search transactions by description keyword
+- [x] **TRAN-05**: System auto-categorises transactions on import using a rules engine (pattern/keyword matching)
+- [x] **TRAN-06**: User can create, edit, and delete categorisation rules (e.g. "if description contains NETFLIX → Entertainment")
+- [x] **TRAN-07**: Loan repayments are split into interest expense and principal reduction components
 
 ### Budgeting
 
-- [ ] **BUDG-01**: User can set monthly spending targets per category
-- [ ] **BUDG-02**: User can view budget vs actual comparison for the current month (amount spent vs target, colour-coded over/under)
-- [ ] **BUDG-03**: User can view income vs expenses summary for any month (total inflows, total outflows, net savings)
+- [x] **BUDG-01**: User can set monthly spending targets per category
+- [x] **BUDG-02**: User can view budget vs actual comparison for the current month (amount spent vs target, colour-coded over/under)
+- [x] **BUDG-03**: User can view income vs expenses summary for any month (total inflows, total outflows, net savings)
 
 ### Reporting
 
-- [ ] **REPT-01**: User can view spending by category for any selected month
-- [ ] **REPT-02**: User can view spending trends for each category across multiple months
-- [ ] **REPT-03**: User can view a net worth snapshot (total assets minus total liabilities) as of any month
-- [ ] **REPT-04**: User can view net worth over time as a chart (monthly net worth history)
+- [x] **REPT-01**: User can view spending by category for any selected month
+- [x] **REPT-02**: User can view spending trends for each category across multiple months
+- [x] **REPT-03**: User can view a net worth snapshot (total assets minus total liabilities) as of any month
+- [x] **REPT-04**: User can view net worth over time as a chart (monthly net worth history)
 
 ### Loans
 
@@ -105,20 +105,20 @@
 | ACCT-03 | Phase 2 | Complete |
 | ACCT-04 | Phase 2 | Complete |
 | ACCT-05 | Phase 2 | Complete |
-| TRAN-01 | Phase 3 | Pending |
-| TRAN-02 | Phase 3 | Pending |
-| TRAN-03 | Phase 3 | Pending |
-| TRAN-04 | Phase 3 | Pending |
-| TRAN-05 | Phase 3 | Pending |
-| TRAN-06 | Phase 3 | Pending |
-| TRAN-07 | Phase 3 | Pending |
-| BUDG-01 | Phase 4 | Pending |
-| BUDG-02 | Phase 4 | Pending |
-| BUDG-03 | Phase 4 | Pending |
-| REPT-01 | Phase 4 | Pending |
-| REPT-02 | Phase 4 | Pending |
-| REPT-03 | Phase 4 | Pending |
-| REPT-04 | Phase 4 | Pending |
+| TRAN-01 | Phase 3 | Complete |
+| TRAN-02 | Phase 3 | Complete |
+| TRAN-03 | Phase 3 | Complete |
+| TRAN-04 | Phase 3 | Complete |
+| TRAN-05 | Phase 3 | Complete |
+| TRAN-06 | Phase 3 | Complete |
+| TRAN-07 | Phase 3 | Complete |
+| BUDG-01 | Phase 4 | Complete |
+| BUDG-02 | Phase 4 | Complete |
+| BUDG-03 | Phase 4 | Complete |
+| REPT-01 | Phase 4 | Complete |
+| REPT-02 | Phase 4 | Complete |
+| REPT-03 | Phase 4 | Complete |
+| REPT-04 | Phase 4 | Complete |
 | LOAN-01 | Phase 5 | Pending |
 | LOAN-02 | Phase 5 | Pending |
 | LOAN-03 | Phase 5 | Pending |

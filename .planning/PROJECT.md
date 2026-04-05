@@ -12,20 +12,21 @@ Upload our PDF statements and immediately know where our money went, whether we'
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ Parse and import transactions from PDF bank statements — v1.0
+- ✓ Support transaction/savings accounts (FNB) — v1.0
+- ✓ Unified household view across all accounts — v1.0
+- ✓ Automate categorisation via rules engine — v1.0
+- ✓ Manual categorisation and transaction search — v1.0
+- ✓ Budget vs actual tracking with color coding — v1.0
+- ✓ Historical cash flow and net worth reporting — v1.0
+- ✓ Repayment split (interest/principal) for loan imports — v1.0
 
 ### Active
 
-- [ ] Parse and import transactions from PDF bank statements (multiple banks)
-- [ ] Support cheque/transaction accounts, savings accounts, home loans, and vehicle finance
-- [ ] Automatically categorise transactions (food, fuel, entertainment, etc.)
-- [ ] Display spending by category with monthly breakdown
-- [ ] Budget vs actual tracking — did we overspend this month?
-- [ ] Net worth view — total assets minus liabilities over time
-- [ ] Home loan tracking: outstanding balance, interest/principal split, payoff scenarios
-- [ ] Vehicle finance tracking: outstanding balance, interest/principal split, payoff scenarios
-- [ ] Monthly summary report: income, expenses, budget performance
-- [ ] Unified household view across all accounts (pooled couple finances)
+- [ ] Phase 05: Loan Tracking and Amortisation
+- [ ] Home loan balance history chart over time
+- [ ] Projected payoff scenarios with "what-if" extra repayments
+- [ ] Full amortisation schedule generation
 
 ### Out of Scope
 
@@ -51,8 +52,13 @@ Upload our PDF statements and immediately know where our money went, whether we'
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| PDF import over bank API | Simpler to start, no OAuth/bank integration complexity, user already does this manually | — Pending |
-| Pooled finances model | Couple treats money jointly — no split/attribution needed in v1 | — Pending |
+| PDF import over bank API | Simpler to start, no OAuth/bank integration complexity | ✓ Good |
+| Pooled finances model | Couple treats money jointly — no split needed in v1 | ✓ Good |
+| SQLite WAL mode | Enables concurrent reads/writes for FastAPI + periodic imports | ✓ Good |
+| PDF word-coord extraction | More reliable than line-based text for FNB statement layout | ✓ Good |
+| Rules Engine Priority | Enables deterministic multi-rule matching for overlapping keywords | ✓ Good |
+| Reporting Parameterization | Endpoints accept `months` parameter for flexible history depth | ✓ Good |
+| Recharts Formatter Workaround | Used `eslint-disable` for `any` due to Recharts v2 typing limits | ⚠️ Revisit v3 |
 
 ## Evolution
 
@@ -74,7 +80,9 @@ This document evolves at phase transitions and milestone boundaries.
 ---
 ## Current State
 
-Phase 01 complete — FastAPI + Vite scaffold, all 7 SQLAlchemy models, Alembic migrations at head, SQLite WAL mode, and health check verified against live DB.
+**v1.0 Milestone Complete** — Implemented full PDF ingestion pipeline, transaction rules engine, and reporting dashboard (Cash Flow, Net Worth, Budget vs Actual). Shipped on FastAPI + Vite + Tailwind 4 stack.
+
+Next focus: Phase 05 — Advanced Loan Tracking.
 
 ---
-*Last updated: 2026-04-01 — Phase 01: Foundation and Data Model complete*
+*Last updated: 2026-04-05 after v1.0 milestone completion*

@@ -19,7 +19,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation and Data Model** - Project scaffold, database schema, and all foundational constraints established before any feature code is written (completed 2026-04-01)
 - [x] **Phase 2: PDF Ingestion and Account Management** - Working PDF upload pipeline for all household accounts; transactions land in the database correctly (completed 2026-04-04)
 - [x] **Phase 3: Transaction Management and Categorisation** - Full transaction workflow including viewing, filtering, manual assignment, auto-categorisation rules, and interest/principal split (completed 2026-04-04)
-- [ ] **Phase 4: Budgeting and Reporting** - Spending by category, budget vs actual, income vs expenses, and net worth views that make the app a genuine spreadsheet replacement (in progress)
+- [x] **Phase 4: Budgeting and Reporting** - Spending by category, budget vs actual, income vs expenses, and net worth views that make the app a genuine spreadsheet replacement (completed 2026-04-05)
+- [ ] **Phase 5: Loan Tracking and Amortisation** - Outstanding loan balances over time, amortisation schedules, payoff date projection, and extra-repayment scenarios
 - [ ] **Phase 5: Loan Tracking and Amortisation** - Outstanding loan balances over time, amortisation schedules, payoff date projection, and extra-repayment scenarios
 
 ## Phase Details
@@ -110,7 +111,8 @@ insight the household currently gets from a manual spreadsheet.
      each category charted across multiple months
   4. User can view a net worth snapshot (total assets minus total liabilities) as of any
      month, and a chart showing net worth history over time
-**Plans**: TBD
+**Plans**: 1 plan
+- [x] 04-01-PLAN.md — Budget vs actual dashboard and spending/net worth trends (completed 2026-04-05)
 **UI hint**: yes
 
 ### Phase 5: Loan Tracking and Amortisation
@@ -140,5 +142,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 1. Foundation and Data Model | 3/3 | Complete   | 2026-04-01 |
 | 2. PDF Ingestion and Account Management | 4/4 | Complete   | 2026-04-04 |
 | 3. Transaction Management and Categorisation | 4/4 | Complete   | 2026-04-05 |
-| 4. Budgeting and Reporting | 1/1 | In Progress | - |
-| 5. Loan Tracking and Amortisation | 0/TBD | Not started | - |
+| 4. Budgeting and Reporting | 1/1 | Complete | 2026-04-05 |
+| 5. Loan Tracking and Amortisation | 0/4 | Not started | - |
