@@ -1,10 +1,11 @@
 """Household Budget TUI -- main application entry point."""
 
 from textual.app import App, ComposeResult
-from textual.widgets import Footer, Label, TabbedContent, TabPane
+from textual.widgets import ContentSwitcher, Footer, Label
 
 from tui.screens.accounts import AccountsScreen
 from tui.screens.budget import BudgetScreen
+from tui.screens.dashboard import DashboardScreen
 from tui.screens.reports import ReportsScreen
 from tui.screens.rules import RulesScreen
 from tui.screens.transactions import TransactionsScreen
@@ -12,40 +13,39 @@ from tui.utils.theme import generate_tcss, get_omarchy_colors
 
 
 class BudgetApp(App):
-    """Household Budget TUI application with tabbed domain screens."""
+    """Household Budget TUI application."""
 
     TITLE = "Household Budget"
     CSS = generate_tcss(get_omarchy_colors())
     BINDINGS = [
-        ("q", "quit", "Quit"),
+        ("d", "show_pane('dashboard')", "Dashboard"),
+        ("a", "show_pane('accounts')", "Accounts"),
+        ("t", "show_pane('transactions')", "Transactions"),
+        ("b", "show_pane('budget')", "Budget"),
+        ("R", "show_pane('reports')", "Reports"),
+        ("r", "show_pane('rules')", "Rules"),
         ("i", "import_all", "Import"),
-        ("r", "refresh", "Refresh"),
+        ("q", "quit", "Quit"),
     ]
 
     def compose(self) -> ComposeResult:
-        yield Label("Household Budget", id="app-title")
-        with TabbedContent():
-            with TabPane("Accounts"):
-                yield AccountsScreen()
-            with TabPane("Transactions"):
-                yield TransactionsScreen()
-            with TabPane("Budget"):
-                yield BudgetScreen()
-            with TabPane("Reports"):
-                yield ReportsScreen()
-            with TabPane("Rules"):
-                yield RulesScreen()
+        yield Label("▐ BUDGET", id="app-title")
+        with ContentSwitcher(initial="dashboard"):
+            yield DashboardScreen(id="dashboard")
+            yield AccountsScreen(id="accounts")
+            yield TransactionsScreen(id="transactions")
+            yield BudgetScreen(id="budget")
+            yield ReportsScreen(id="reports")
+            yield RulesScreen(id="rules")
         yield Footer()
 
-    def action_import_all(self) -> None:
-        """Switch to Accounts tab and trigger scan import."""
-        tabbed = self.query_one(TabbedContent)
-        tabbed.active = "tab-1"
-        self.query_one(AccountsScreen).action_scan_import()
+    def action_show_pane(self, pane_id: str) -> None:
+        self.query_one(ContentSwitcher).current = pane_id
 
-    def action_refresh(self) -> None:
-        """Refresh accounts data."""
-        self.query_one(AccountsScreen)._load_accounts()
+    def action_import_all(self) -> None:
+        """Switch to Accounts pane and trigger scan import."""
+        self.query_one(ContentSwitcher).current = "accounts"
+        self.query_one(AccountsScreen).action_scan_import()
 
 
 if __name__ == "__main__":
