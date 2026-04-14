@@ -4,8 +4,8 @@ from rich.text import Text
 from textual.app import ComposeResult
 from textual.widgets import DataTable, Static
 
-from backend.app.db.session import SessionLocal
-from backend.app.services.reporting_service import ReportingService
+from app.db.session import SessionLocal
+from app.services.reporting_service import ReportingService
 
 
 class ReportsScreen(Static):

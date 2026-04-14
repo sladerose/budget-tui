@@ -6,8 +6,8 @@ from sqlalchemy import text
 from textual.app import ComposeResult
 from textual.widgets import DataTable, Static
 
-from backend.app.db.session import SessionLocal
-from backend.app.services.transaction_service import TransactionService
+from app.db.session import SessionLocal
+from app.services.transaction_service import TransactionService
 
 
 class TransactionsScreen(Static):

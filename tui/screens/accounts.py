@@ -7,9 +7,9 @@ from textual.containers import Vertical
 from textual.widgets import Button, DataTable, Label, RichLog, Static
 from textual import work
 
-from backend.app.db.session import SessionLocal
-from backend.app.services.account_service import AccountService
-from backend.app.services.import_service import ImportService
+from app.db.session import SessionLocal
+from app.services.account_service import AccountService
+from app.services.import_service import ImportService
 from tui.utils.discover import discover_pdfs
 
 
@@ -90,7 +90,7 @@ class AccountsScreen(Static):
     @work(thread=True)
     def _import_worker(self, pdfs: list[Path]) -> None:
         """Import each PDF in a background thread, updating the log via call_from_thread."""
-        from backend.app.adapters import DuplicateFileError, ScannedPDFError, UnsupportedBankError
+        from app.adapters import DuplicateFileError, ScannedPDFError, UnsupportedBankError
 
         log = self.query_one("#import-log", RichLog)
 

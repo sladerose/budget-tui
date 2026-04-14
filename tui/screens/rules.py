@@ -7,8 +7,8 @@ from textual.app import ComposeResult
 from textual.binding import Binding
 from textual.widgets import DataTable, Static
 
-from backend.app.db.session import SessionLocal
-from backend.app.services.category_rule_service import CategoryRuleService
+from app.db.session import SessionLocal
+from app.services.category_rule_service import CategoryRuleService
 
 
 class RulesScreen(Static):
