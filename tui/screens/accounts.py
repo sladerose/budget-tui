@@ -11,6 +11,7 @@ from app.db.session import SessionLocal
 from app.services.account_service import AccountService
 from app.services.import_service import ImportService
 from tui.utils.discover import discover_pdfs
+from tui.utils.theme import get_omarchy_colors
 
 
 class AccountsScreen(Static):
@@ -29,6 +30,9 @@ class AccountsScreen(Static):
         table = self.query_one(DataTable)
         table.add_columns("Name", "Type", "Institution", "Identifier", "Balance")
         self._load_accounts()
+
+        # Load theme colors once for use in import log markup
+        self._colors = get_omarchy_colors()
 
         # Set border title on the import panel (btop-style box title)
         panel = self.query_one("#import-panel", Vertical)
@@ -70,6 +74,12 @@ class AccountsScreen(Static):
         found_label = self.query_one("#import-found", Label)
         log.clear()
 
+        # Ensure colors are loaded (on_mount may not have run if called early)
+        if not hasattr(self, "_colors"):
+            self._colors = get_omarchy_colors()
+
+        c_dim = self._colors["color0"]
+
         pdfs = discover_pdfs()
         if not pdfs:
             found_label.update("No PDF statement directories found.")
@@ -82,7 +92,7 @@ class AccountsScreen(Static):
 
         # Mark all as pending
         for pdf_path in pdfs:
-            log.write(f"[#72696a]\u25cf[/] {pdf_path.name} \u2014 pending")
+            log.write(f"[{c_dim}]\u25cf[/] {pdf_path.name} \u2014 pending")
 
         # Start background worker
         self._import_worker(pdfs)
@@ -94,14 +104,28 @@ class AccountsScreen(Static):
 
         log = self.query_one("#import-log", RichLog)
 
+        # Theme-aware colors for Rich markup
+        colors = self._colors if hasattr(self, "_colors") else get_omarchy_colors()
+        c_ok = colors["color2"]    # green/success
+        c_warn = colors["color3"]  # yellow/warning
+        c_err = colors["color1"]   # red/error
+        c_dim = colors["color0"]   # muted/dim
+
+        # Batch totals for summary line
+        total_added = 0
+        total_skipped = 0
+        total_dup_files = 0
+        total_errors = 0
+
         for pdf_path in pdfs:
             filename = pdf_path.name
             try:
                 pdf_bytes = pdf_path.read_bytes()
             except Exception as e:
                 self.app.call_from_thread(
-                    log.write, f"[#fd6883]\u2717[/] {filename} \u2014 read error: {e}"
+                    log.write, f"[{c_err}]\u2717[/] {filename} \u2014 read error: {e}"
                 )
+                total_errors += 1
                 continue
 
             db = SessionLocal()
@@ -110,29 +134,66 @@ class AccountsScreen(Static):
                 result = service.import_pdf(
                     account_id=None, filename=filename, pdf_bytes=pdf_bytes
                 )
+                total_added += result.added
+                total_skipped += result.skipped
+
+                if result.skipped > 0 and result.added > 0:
+                    msg = (
+                        f"[{c_ok}]\u2713[/] {filename} \u2014 "
+                        f"{result.added} added, "
+                        f"[{c_warn}]{result.skipped} duplicates skipped[/]"
+                    )
+                elif result.skipped > 0 and result.added == 0:
+                    msg = (
+                        f"[{c_warn}]\u2261[/] {filename} \u2014 "
+                        f"all {result.skipped} transactions already imported"
+                    )
+                else:
+                    msg = (
+                        f"[{c_ok}]\u2713[/] {filename} \u2014 "
+                        f"{result.added} added"
+                    )
+                self.app.call_from_thread(log.write, msg)
+
+            except DuplicateFileError:
+                total_dup_files += 1
                 self.app.call_from_thread(
                     log.write,
-                    f"[#adda78]\u2713[/] {filename} \u2014 {result.added} added, {result.skipped} skipped",
-                )
-            except DuplicateFileError:
-                self.app.call_from_thread(
-                    log.write, f"[#f9cc6c]\u2261[/] {filename} \u2014 duplicate"
+                    f"[{c_warn}]\u2261[/] {filename} \u2014 already imported (identical file)",
                 )
             except ScannedPDFError:
+                total_errors += 1
                 self.app.call_from_thread(
                     log.write,
-                    f"[#fd6883]\u2717[/] {filename} \u2014 scanned PDF not supported",
+                    f"[{c_err}]\u2717[/] {filename} \u2014 scanned PDF not supported",
                 )
             except UnsupportedBankError as e:
+                total_errors += 1
                 self.app.call_from_thread(
-                    log.write, f"[#fd6883]\u2717[/] {filename} \u2014 {e}"
+                    log.write, f"[{c_err}]\u2717[/] {filename} \u2014 {e}"
                 )
             except Exception as e:
+                total_errors += 1
                 self.app.call_from_thread(
-                    log.write, f"[#fd6883]\u2717[/] {filename} \u2014 error: {e}"
+                    log.write, f"[{c_err}]\u2717[/] {filename} \u2014 error: {e}"
                 )
             finally:
                 db.close()
+
+        # Batch summary line
+        summary_parts = []
+        if total_added:
+            summary_parts.append(f"[{c_ok}]{total_added} transactions added[/]")
+        if total_skipped:
+            summary_parts.append(f"[{c_warn}]{total_skipped} duplicates skipped[/]")
+        if total_dup_files:
+            summary_parts.append(f"[{c_warn}]{total_dup_files} files already imported[/]")
+        if total_errors:
+            summary_parts.append(f"[{c_err}]{total_errors} errors[/]")
+        if summary_parts:
+            divider = "\u2500" * 40
+            summary = divider + "\n" + " | ".join(summary_parts)
+            self.app.call_from_thread(log.write, summary)
 
         # Refresh accounts table after all imports complete
         self.app.call_from_thread(self._load_accounts)
