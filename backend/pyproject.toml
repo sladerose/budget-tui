@@ -12,6 +12,7 @@ dependencies = [
     "python-dateutil>=2.9.0.post0",
     "python-multipart>=0.0.22",
     "sqlalchemy>=2.0.48",
+    "textual>=0.80",
     "uvicorn>=0.42.0",
 ]
 
