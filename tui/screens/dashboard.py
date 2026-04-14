@@ -82,7 +82,7 @@ class DashboardScreen(Static):
                 lines.append(f" {name} [{c0}]{inst}[/]  {bal_str}")
 
         panel = self.query_one("#accounts-panel", Static)
-        panel.update("\n".join(lines))
+        panel.update("\n".join(lines) if lines else "[dim]No accounts[/]")
         panel.border_title = "ACCOUNTS"
 
     def _load_kpis(self) -> None:
