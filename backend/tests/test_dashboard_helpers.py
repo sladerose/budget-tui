@@ -46,3 +46,34 @@ def test_budget_bar_exactly_100():
     result = _budget_bar(10000, 10000)
     assert "color1" in result
     assert "!" in result
+
+
+from datetime import date
+
+
+def _prev_month(m: date) -> date:
+    if m.month == 1:
+        return m.replace(year=m.year - 1, month=12)
+    return m.replace(month=m.month - 1)
+
+
+def _next_month(m: date) -> date:
+    if m.month == 12:
+        return m.replace(year=m.year + 1, month=1)
+    return m.replace(month=m.month + 1)
+
+
+def test_prev_month_normal():
+    assert _prev_month(date(2026, 4, 1)) == date(2026, 3, 1)
+
+
+def test_prev_month_jan_wraps():
+    assert _prev_month(date(2026, 1, 1)) == date(2025, 12, 1)
+
+
+def test_next_month_normal():
+    assert _next_month(date(2026, 4, 1)) == date(2026, 5, 1)
+
+
+def test_next_month_dec_wraps():
+    assert _next_month(date(2026, 12, 1)) == date(2027, 1, 1)

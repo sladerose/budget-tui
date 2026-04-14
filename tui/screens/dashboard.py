@@ -46,6 +46,11 @@ def _budget_bar(actual: int, budget: int, width: int = 20) -> str:
 class DashboardScreen(Static):
     """Single-pane dashboard: KPI hero + accounts/spending + budget/cashflow."""
 
+    BINDINGS = [
+        ("[", "prev_month", "Prev month"),
+        ("]", "next_month", "Next month"),
+    ]
+
     def __init__(self, month: date | None = None, **kwargs) -> None:
         super().__init__(**kwargs)
         self._month = month or date.today().replace(day=1)
@@ -66,6 +71,32 @@ class DashboardScreen(Static):
                 yield Static("", id="budget-panel")
                 with Vertical(id="cashflow-panel"):
                     yield PlotextPlot(id="cashflow-dashboard-chart")
+
+    def action_prev_month(self) -> None:
+        """Step back one month."""
+        m = self._month
+        if m.month == 1:
+            self._month = m.replace(year=m.year - 1, month=12)
+        else:
+            self._month = m.replace(month=m.month - 1)
+        self._reload_all()
+
+    def action_next_month(self) -> None:
+        """Step forward one month."""
+        m = self._month
+        if m.month == 12:
+            self._month = m.replace(year=m.year + 1, month=1)
+        else:
+            self._month = m.replace(month=m.month + 1)
+        self._reload_all()
+
+    def _reload_all(self) -> None:
+        """Reload all panels for the current month."""
+        self._load_kpis()
+        self._load_accounts()
+        self._load_spending()
+        self._load_budget()
+        self._load_cashflow()
 
     def on_mount(self) -> None:
         self._load_kpis()
