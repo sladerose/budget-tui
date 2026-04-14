@@ -8,13 +8,14 @@ from tui.screens.budget import BudgetScreen
 from tui.screens.reports import ReportsScreen
 from tui.screens.rules import RulesScreen
 from tui.screens.transactions import TransactionsScreen
+from tui.utils.theme import generate_tcss, get_omarchy_colors
 
 
 class BudgetApp(App):
     """Household Budget TUI application with tabbed domain screens."""
 
     TITLE = "Household Budget"
-    CSS_PATH = "budget.tcss"
+    CSS = generate_tcss(get_omarchy_colors())
     BINDINGS = [
         ("q", "quit", "Quit"),
         ("i", "import_all", "Import"),

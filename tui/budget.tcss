@@ -1,3 +1,4 @@
+/* Legacy static fallback -- app now uses dynamic theme from tui/utils/theme.py */
 /* Ristretto dark warm palette for Household Budget TUI */
 
 Screen {
