@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 24px;
+    font-family: sans-serif;
+  }
+  h2 { color: #e6d9db; margin-bottom: 8px; font-size: 16px; }
+  p.sub { color: #72696a; font-size: 12px; margin-bottom: 16px; }
+
+  .terminal {
+    background: #2c2525;
+    color: #e6d9db;
+    font-family: 'JetBrains Mono','Fira Code','Cascadia Code','Consolas',monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    padding: 0;
+    border: 2px solid #403e41;
+    border-radius: 6px;
+    width: 900px;
+    overflow: hidden;
+  }
+
+  /* title bar */
+  .titlebar {
+    background: #2c2525;
+    color: #f38d70;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-bottom: 1px solid #403e41;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .month-ctrl { color: #e6d9db; font-size: 11px; }
+  .month-ctrl span { color: #f38d70; }
+
+  /* layout grid */
+  .hero-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 0;
+    border-bottom: 1px solid #403e41;
+  }
+  .mid-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-bottom: 1px solid #403e41;
+  }
+  .bot-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  /* panel */
+  .panel {
+    border-right: 1px solid #403e41;
+    padding: 4px 8px;
+    position: relative;
+  }
+  .panel:last-child { border-right: none; }
+  .panel-title {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    margin-bottom: 3px;
+  }
+
+  /* KPI colors */
+  .nw .panel-title { color: #adda78; }
+  .nw .big { color: #adda78; font-size: 18px; font-weight: 700; }
+  .nw .small { color: #adda78; font-size: 9px; opacity: 0.7; }
+
+  .inc .panel-title { color: #85dacc; }
+  .inc .big { color: #85dacc; font-size: 14px; font-weight: 700; }
+
+  .exp .panel-title { color: #fd6883; }
+  .exp .big { color: #fd6883; font-size: 14px; font-weight: 700; }
+
+  .sav .panel-title { color: #f9cc6c; }
+  .sav .big { color: #f9cc6c; font-size: 14px; font-weight: 700; }
+  .sav .small { color: #f9cc6c; font-size: 9px; opacity: 0.7; }
+
+  /* Accounts panel */
+  .acc .panel-title { color: #85dacc; }
+  .acc { min-height: 100px; }
+  .grp-label { color: #72696a; font-size: 9px; text-transform: lowercase; letter-spacing: 0.06em; margin-top: 4px; margin-bottom: 1px; }
+  .acct-row { display: flex; justify-content: space-between; padding: 1px 0; }
+  .acct-name { color: #e6d9db; }
+  .acct-pos { color: #adda78; }
+  .acct-neg { color: #fd6883; }
+  .acct-inst { color: #72696a; font-size: 9px; margin-left: 4px; }
+
+  /* Spending chart */
+  .spend .panel-title { color: #f38d70; }
+  .spend { min-height: 100px; }
+  .bar-row { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .bar-label { color: #e6d9db; min-width: 90px; font-size: 10px; }
+  .bar-track { flex: 1; height: 8px; background: #403e41; }
+  .bar-fill { height: 8px; }
+  .bar-val { color: #72696a; font-size: 9px; min-width: 50px; text-align: right; }
+  .c-orange { background: #f38d70; }
+  .c-cyan   { background: #85dacc; }
+  .c-green  { background: #adda78; }
+  .c-yellow { background: #f9cc6c; }
+  .c-red    { background: #fd6883; }
+  .c-purple { background: #a8a9eb; }
+
+  /* Budget panel */
+  .bud .panel-title { color: #adda78; }
+  .bud { min-height: 80px; }
+  .bud-row { margin-bottom: 4px; }
+  .bud-meta { display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 1px; }
+  .bud-cat { color: #e6d9db; }
+  .bud-pct { color: #72696a; font-size: 9px; }
+  .bud-over { color: #fd6883; }
+  .bud-warn { color: #f9cc6c; }
+  .btrack { height: 6px; background: #403e41; }
+  .bfill-ok   { height: 6px; background: #adda78; }
+  .bfill-warn { height: 6px; background: #f9cc6c; }
+  .bfill-over { height: 6px; background: #fd6883; }
+
+  /* Cash flow chart */
+  .cf .panel-title { color: #a8a9eb; }
+  .cf { min-height: 80px; }
+  .braille {
+    color: #a8a9eb;
+    font-size: 10px;
+    line-height: 1.2;
+    white-space: pre;
+  }
+  .braille-green { color: #adda78; white-space: pre; font-size: 10px; line-height: 1.2; }
+  .braille-red   { color: #fd6883; white-space: pre; font-size: 10px; line-height: 1.2; }
+
+  /* Footer */
+  .footer {
+    background: #2c2525;
+    border-top: 1px solid #403e41;
+    padding: 2px 6px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .fkey { display: flex; gap: 3px; align-items: center; }
+  .fk { background: #403e41; color: #f38d70; font-weight: bold; padding: 0 4px; font-size: 10px; }
+  .fd { color: #72696a; font-size: 10px; }
+</style>
+</head>
+<body>
+<h2>TUI Dashboard Mockup — Ristretto Theme</h2>
+<p class="sub">Textual app · btop-style panels · no tabs visible on launch</p>
+
+<div class="terminal">
+  <!-- Titlebar -->
+  <div class="titlebar">
+    <span>▐ BUDGET</span>
+    <span class="month-ctrl"><span>◄</span> April 2026 <span>►</span></span>
+  </div>
+
+  <!-- Hero row: KPIs -->
+  <div class="hero-row">
+    <div class="panel nw">
+      <div class="panel-title">NET WORTH</div>
+      <div class="big">R 1,240,000</div>
+      <div class="small">assets R2.13M · liabilities R890K</div>
+    </div>
+    <div class="panel inc">
+      <div class="panel-title">INCOME</div>
+      <div class="big">R 32,500</div>
+    </div>
+    <div class="panel exp">
+      <div class="panel-title">EXPENSES</div>
+      <div class="big">R 24,100</div>
+    </div>
+    <div class="panel sav">
+      <div class="panel-title">SAVINGS</div>
+      <div class="big">R 8,400</div>
+      <div class="small">25.8% of income</div>
+    </div>
+  </div>
+
+  <!-- Mid row: Accounts + Spending -->
+  <div class="mid-row">
+    <div class="panel acc">
+      <div class="panel-title">ACCOUNTS</div>
+      <div class="grp-label">transaction</div>
+      <div class="acct-row"><span><span class="acct-name">FNB Cheque</span><span class="acct-inst">FNB</span></span><span class="acct-pos">R 12,400</span></div>
+      <div class="grp-label">savings</div>
+      <div class="acct-row"><span><span class="acct-name">Money Market</span><span class="acct-inst">FNB</span></span><span class="acct-pos">R 48,200</span></div>
+      <div class="acct-row"><span><span class="acct-name">Tax-Free Savings</span><span class="acct-inst">FNB</span></span><span class="acct-pos">R 72,000</span></div>
+      <div class="grp-label">loans</div>
+      <div class="acct-row"><span><span class="acct-name">Home Loan</span><span class="acct-inst">FNB</span></span><span class="acct-neg">-R 890,000</span></div>
+    </div>
+    <div class="panel spend">
+      <div class="panel-title">SPENDING · APRIL</div>
+      <div class="bar-row"><span class="bar-label">Groceries</span><div class="bar-track"><div class="bar-fill c-orange" style="width:55%"></div></div><span class="bar-val">R 4,500</span></div>
+      <div class="bar-row"><span class="bar-label">Utilities</span><div class="bar-track"><div class="bar-fill c-cyan" style="width:33%"></div></div><span class="bar-val">R 2,700</span></div>
+      <div class="bar-row"><span class="bar-label">Dining</span><div class="bar-track"><div class="bar-fill c-yellow" style="width:22%"></div></div><span class="bar-val">R 1,800</span></div>
+      <div class="bar-row"><span class="bar-label">Fuel</span><div class="bar-track"><div class="bar-fill c-green" style="width:15%"></div></div><span class="bar-val">R 1,200</span></div>
+      <div class="bar-row"><span class="bar-label">Entertainment</span><div class="bar-track"><div class="bar-fill c-purple" style="width:9%"></div></div><span class="bar-val">R 750</span></div>
+      <div class="bar-row"><span class="bar-label">Medical</span><div class="bar-track"><div class="bar-fill c-red" style="width:8%"></div></div><span class="bar-val">R 650</span></div>
+    </div>
+  </div>
+
+  <!-- Bottom row: Budget + Cash flow -->
+  <div class="bot-row">
+    <div class="panel bud">
+      <div class="panel-title">BUDGET · APRIL</div>
+      <div class="bud-row">
+        <div class="bud-meta"><span class="bud-cat">Groceries</span><span class="bud-pct bud-warn">R4,500 / R5,000 · 90%</span></div>
+        <div class="btrack"><div class="bfill-warn" style="width:90%"></div></div>
+      </div>
+      <div class="bud-row">
+        <div class="bud-meta"><span class="bud-cat">Dining</span><span class="bud-pct bud-over">R1,800 / R1,500 · 120% !</span></div>
+        <div class="btrack"><div class="bfill-over" style="width:100%"></div></div>
+      </div>
+      <div class="bud-row">
+        <div class="bud-meta"><span class="bud-cat">Fuel</span><span class="bud-pct">R1,200 / R2,000 · 60%</span></div>
+        <div class="btrack"><div class="bfill-ok" style="width:60%"></div></div>
+      </div>
+      <div class="bud-row">
+        <div class="bud-meta"><span class="bud-cat">Entertainment</span><span class="bud-pct">R750 / R1,000 · 75%</span></div>
+        <div class="btrack"><div class="bfill-ok" style="width:75%"></div></div>
+      </div>
+      <div class="bud-row">
+        <div class="bud-meta"><span class="bud-cat">Utilities</span><span class="bud-pct">R2,700 / R3,000 · 90%</span></div>
+        <div class="btrack"><div class="bfill-warn" style="width:90%"></div></div>
+      </div>
+    </div>
+    <div class="panel cf">
+      <div class="panel-title">CASH FLOW · 6 MONTHS</div>
+      <div class="braille-green">income  ⠀⠀⣠⡾⠋⠀⠀⠀⠀⠀⣠⡾⠋⠀⣠⡾⠋⠀⠀⠀⢀⡴⠋⠀⠀⠀⠀</div>
+      <div class="braille-green">        ⣰⠟⠁⠀⠀⠀⢀⡴⠟⠁⠀⠀⠀⠟⠁⠀⠀⠀⠀⡴⠟⠁⠀⠀⠀⠀</div>
+      <div class="braille-red">  expenses ⠀⠀⠀⡴⠋⠀⠀⠀⠀⡴⠋⠀⠀⣠⠟⠀⠀⢀⠴⠋</div>
+      <div class="braille-red">        ⢀⡴⠋⠁⠀⠀⢀⡴⠋⠀⠀⠀⠋⠀⠀⠀⠴⠋⠀⠀⠀</div>
+      <div style="display:flex;justify-content:space-between;color:#72696a;font-size:9px;margin-top:4px;padding:0 2px">
+        <span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="fkey"><span class="fk">d</span><span class="fd">Dashboard</span></div>
+    <div class="fkey"><span class="fk">a</span><span class="fd">Accounts</span></div>
+    <div class="fkey"><span class="fk">t</span><span class="fd">Transactions</span></div>
+    <div class="fkey"><span class="fk">b</span><span class="fd">Budget</span></div>
+    <div class="fkey"><span class="fk">R</span><span class="fd">Reports</span></div>
+    <div class="fkey"><span class="fk">r</span><span class="fd">Rules</span></div>
+    <div class="fkey"><span class="fk">i</span><span class="fd">Import</span></div>
+    <div class="fkey"><span class="fk">q</span><span class="fd">Quit</span></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<h2>Dashboard Layout Approaches</h2>
+<p class="subtitle">3 ways to organise a single-page household budget view</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>KPI Hero + Grid <span style="font-size:0.75em;color:#10b981;font-weight:600">recommended</span></h3>
+      <p>Large net worth hero at top. Below: 2-column grid — accounts left, spending donut right. Bottom row: budget progress bars + cash flow bar chart. Clear visual hierarchy. Best for "how am I doing overall?" at a glance.</p>
+      <div class="mockup" style="margin-top:12px;font-size:11px">
+        <div class="mockup-header">Preview</div>
+        <div class="mockup-body" style="display:flex;flex-direction:column;gap:6px;padding:8px">
+          <div style="background:#10b981;color:white;border-radius:6px;padding:8px;text-align:center;font-weight:600">NET WORTH &nbsp;·&nbsp; R1,240,000 &nbsp;·&nbsp; Income R32k &nbsp;·&nbsp; Expenses R24k &nbsp;·&nbsp; Savings R8k</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <div style="background:#f1f5f9;border-radius:6px;padding:8px;min-height:60px">
+              <div style="font-size:10px;color:#64748b;margin-bottom:4px">ACCOUNTS</div>
+              <div style="font-size:10px">FNB Cheque · R12,400</div>
+              <div style="font-size:10px">FNB Savings · R48,200</div>
+              <div style="font-size:10px">Home Loan · -R890,000</div>
+            </div>
+            <div style="background:#f1f5f9;border-radius:6px;padding:8px;min-height:60px;display:flex;align-items:center;justify-content:center">
+              <div style="font-size:10px;color:#64748b">SPENDING DONUT CHART</div>
+            </div>
+          </div>
+          <div style="background:#f1f5f9;border-radius:6px;padding:8px;min-height:40px">
+            <div style="font-size:10px;color:#64748b;margin-bottom:4px">BUDGET PROGRESS</div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap">
+              <div style="background:#10b981;height:6px;width:60%;border-radius:3px"></div>
+              <div style="font-size:9px;color:#64748b">Groceries 60%</div>
+            </div>
+          </div>
+          <div style="background:#f1f5f9;border-radius:6px;padding:8px;min-height:40px">
+            <div style="font-size:10px;color:#64748b">CASH FLOW (6 months)</div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top:8px">
+        <div class="pros"><h4>Pros</h4><ul><li>Strong visual hierarchy</li><li>Hero number is immediately readable</li><li>Charts don't compete</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Scrolls on smaller screens</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Three-Column Panel</h3>
+      <p>Fixed 3-column layout. Left: accounts + net worth. Centre: budget progress. Right: spending donut. Everything visible without scrolling on a laptop. Feels like a Bloomberg terminal.</p>
+      <div class="mockup" style="margin-top:12px;font-size:11px">
+        <div class="mockup-header">Preview</div>
+        <div class="mockup-body" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px">
+          <div style="background:#f1f5f9;border-radius:6px;padding:8px;min-height:100px">
+            <div style="font-size:10px;color:#64748b;margin-bottom:4px">ACCOUNTS + NET WORTH</div>
+            <div style="font-size:10px">FNB Cheque · R12,400</div>
+            <div style="font-size:10px">FNB Savings · R48,200</div>
+            <div style="margin-top:6px;font-size:10px;font-weight:600">Net Worth: R1.24M</div>
+          </div>
+          <div style="background:#f1f5f9;border-radius:6px;padding:8px;min-height:100px">
+            <div style="font-size:10px;color:#64748b;margin-bottom:4px">BUDGET VS ACTUAL</div>
+            <div style="font-size:10px">Groceries ████░░ 60%</div>
+            <div style="font-size:10px">Fuel ██░░░░ 40%</div>
+            <div style="font-size:10px">Dining ████████ 95%</div>
+          </div>
+          <div style="background:#f1f5f9;border-radius:6px;padding:8px;min-height:100px;display:flex;align-items:center;justify-content:center">
+            <div style="font-size:10px;color:#64748b">SPENDING DONUT</div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top:8px">
+        <div class="pros"><h4>Pros</h4><ul><li>No scrolling needed</li><li>All info visible at once</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Cramped on small screens</li><li>No clear focal point</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Scrollable Sections</h3>
+      <p>Full-width stacked sections. Each section is wide and takes its natural height. Very readable, mobile-friendly, but requires more scrolling. Closest to a news feed / financial app like Mint.</p>
+      <div class="mockup" style="margin-top:12px;font-size:11px">
+        <div class="mockup-header">Preview</div>
+        <div class="mockup-body" style="display:flex;flex-direction:column;gap:6px;padding:8px">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">
+            <div style="background:#10b981;color:white;border-radius:6px;padding:6px;text-align:center;font-size:10px">Net Worth<br/><strong>R1.24M</strong></div>
+            <div style="background:#f1f5f9;border-radius:6px;padding:6px;text-align:center;font-size:10px">Income<br/><strong>R32k</strong></div>
+            <div style="background:#f1f5f9;border-radius:6px;padding:6px;text-align:center;font-size:10px">Expenses<br/><strong>R24k</strong></div>
+            <div style="background:#f1f5f9;border-radius:6px;padding:6px;text-align:center;font-size:10px">Savings<br/><strong>R8k</strong></div>
+          </div>
+          <div style="background:#f1f5f9;border-radius:6px;padding:8px;min-height:50px">
+            <div style="font-size:10px;color:#64748b">ACCOUNT BALANCES (full width)</div>
+          </div>
+          <div style="background:#f1f5f9;border-radius:6px;padding:8px;min-height:50px">
+            <div style="font-size:10px;color:#64748b">BUDGET PROGRESS (full width)</div>
+          </div>
+          <div style="background:#f1f5f9;border-radius:6px;padding:8px;min-height:50px">
+            <div style="font-size:10px;color:#64748b">SPENDING CHART (full width)</div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top:8px">
+        <div class="pros"><h4>Pros</h4><ul><li>Very readable</li><li>Easy to add sections later</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Requires scrolling</li><li>No spatial hierarchy</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>
