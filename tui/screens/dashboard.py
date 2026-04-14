@@ -72,6 +72,7 @@ class DashboardScreen(Static):
         self._load_accounts()
         self._load_spending()
         self._load_budget()
+        self._load_cashflow()
 
     def _load_spending(self) -> None:
         db = SessionLocal()
@@ -209,3 +210,32 @@ class DashboardScreen(Static):
         panel = self.query_one("#budget-panel", Static)
         panel.update("\n".join(lines) if lines else "[dim]No budgets set[/]")
         panel.border_title = "BUDGET"
+
+    def _load_cashflow(self) -> None:
+        db = SessionLocal()
+        try:
+            svc = ReportingService(db)
+            results = svc.get_cash_flow_history(months=6)
+        finally:
+            db.close()
+
+        chart = self.query_one("#cashflow-dashboard-chart", PlotextPlot)
+        chart.plt.clear_figure()
+        colors = apply_omarchy_theme(chart.plt)
+
+        if not results:
+            chart.plt.text("No cash flow data", x=0.5, y=0.5)
+        else:
+            x_labels = [item.month.strftime("%b") for item in results]
+            income_y = [cents_to_rands(item.income_cents) for item in results]
+            expenses_y = [cents_to_rands(item.expenses_cents) for item in results]
+            chart.plt.plot(income_y, label="Income", color=colors["color2"], marker="braille")
+            chart.plt.plot(expenses_y, label="Expenses", color=colors["color1"], marker="braille")
+            ticks = list(range(1, len(x_labels) + 1))
+            chart.plt.xticks(ticks, x_labels)
+            chart.plt.title("CASH FLOW · 6M")
+
+        chart.refresh()
+
+        panel = self.query_one("#cashflow-panel", Vertical)
+        panel.border_title = "CASH FLOW"
