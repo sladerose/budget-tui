@@ -85,3 +85,4 @@ To resume:
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
 | 260414-foe | Scaffold Textual TUI branch reusing backend service layer | 2026-04-14 | ba5947a | [260414-foe-scaffold-textual-tui-branch-reusing-back](.planning/quick/260414-foe-scaffold-textual-tui-branch-reusing-back/) |
+| 260414-fum | Wire up TUI screens and PDF import flow | 2026-04-14 | 848d686 | [260414-fum-wire-up-tui-screens-and-pdf-import-flow](.planning/quick/260414-fum-wire-up-tui-screens-and-pdf-import-flow/) |
