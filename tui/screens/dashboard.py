@@ -7,6 +7,7 @@ from textual.widgets import Static
 from textual_plotext import PlotextPlot
 
 from app.db.session import SessionLocal
+from app.services.account_service import AccountService
 from app.services.reporting_service import ReportingService
 from tui.utils.theme import get_omarchy_colors
 
@@ -44,6 +45,45 @@ class DashboardScreen(Static):
 
     def on_mount(self) -> None:
         self._load_kpis()
+        self._load_accounts()
+
+    def _load_accounts(self) -> None:
+        c = self._colors
+        c2, c1, c0 = c["color2"], c["color1"], c["color0"]
+
+        db = SessionLocal()
+        try:
+            accts = AccountService(db).list_with_balances()
+        finally:
+            db.close()
+
+        groups = [
+            ("transaction", "CHEQUE"),
+            ("savings", "SAVINGS"),
+            ("loans", "LOAN"),
+        ]
+
+        lines: list[str] = []
+        for group_label, acct_type in groups:
+            members = [a for a in accts if a.get("type") == acct_type]
+            if not members:
+                continue
+            lines.append(f"[dim {c0}]{group_label}[/]")
+            for a in members:
+                bal = a.get("balance_cents")
+                if bal is None:
+                    bal_str = "[dim]—[/]"
+                elif bal < 0:
+                    bal_str = f"[{c1}]{_fmt_rands(bal)}[/]"
+                else:
+                    bal_str = f"[{c2}]{_fmt_rands(bal)}[/]"
+                inst = a.get("institution", "")
+                name = a.get("name", "")
+                lines.append(f" {name} [{c0}]{inst}[/]  {bal_str}")
+
+        panel = self.query_one("#accounts-panel", Static)
+        panel.update("\n".join(lines))
+        panel.border_title = "ACCOUNTS"
 
     def _load_kpis(self) -> None:
         c = self._colors
