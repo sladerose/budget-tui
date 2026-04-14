@@ -7,7 +7,6 @@ from textual.widgets import Static
 from textual_plotext import PlotextPlot
 
 from app.db.session import SessionLocal
-from app.services.account_service import AccountService
 from app.services.reporting_service import ReportingService
 from tui.utils.theme import get_omarchy_colors
 
