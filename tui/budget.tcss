@@ -1,0 +1,191 @@
+/* Ristretto dark warm palette for Household Budget TUI */
+
+Screen {
+    background: #2c2525;
+    color: #e6d9db;
+}
+
+/* All containers/panels with round borders */
+.panel {
+    border: round #5b4a45;
+    background: #2c2525;
+    border-title-color: #f38d70;
+    border-title-style: bold;
+    padding: 0 1;
+}
+
+/* TabbedContent and tabs */
+TabbedContent {
+    background: #2c2525;
+}
+
+Tab {
+    color: #72696a;
+    background: #2c2525;
+}
+
+Tab.-active {
+    color: #f38d70;
+    background: #2c2525;
+    text-style: bold;
+}
+
+Tab:hover {
+    color: #f38d70;
+}
+
+Underline > .underline--bar {
+    color: #5b4a45;
+}
+
+/* TabPane */
+TabPane {
+    background: #2c2525;
+    padding: 1;
+}
+
+/* DataTable */
+DataTable {
+    background: #2c2525;
+    color: #e6d9db;
+    height: auto;
+    max-height: 80%;
+}
+
+DataTable > .datatable--header {
+    background: #2c2525;
+    color: #f38d70;
+    text-style: bold;
+}
+
+DataTable > .datatable--cursor {
+    background: #3d2f2a;
+    color: #e6d9db;
+}
+
+DataTable > .datatable--even-row {
+    background: #2c2525;
+}
+
+DataTable > .datatable--odd-row {
+    background: #2c2525;
+}
+
+/* Footer keybinding bar */
+Footer {
+    background: #2c2525;
+    color: #72696a;
+}
+
+Footer > .footer--key {
+    background: #3d2f2a;
+    color: #f38d70;
+}
+
+Footer > .footer--description {
+    color: #72696a;
+}
+
+FooterKey {
+    background: #3d2f2a;
+    color: #f38d70;
+}
+
+FooterKey > .footer-key--key {
+    background: #3d2f2a;
+    color: #f38d70;
+}
+
+FooterKey > .footer-key--description {
+    color: #72696a;
+}
+
+/* Input widgets */
+Input {
+    border: round #5b4a45;
+    background: #2c2525;
+    color: #e6d9db;
+}
+
+Input:focus {
+    border: round #f38d70;
+}
+
+/* Buttons */
+Button {
+    background: #3d2f2a;
+    color: #f38d70;
+    border: none;
+}
+
+Button:hover {
+    background: #5b4a45;
+}
+
+Button:focus {
+    background: #5b4a45;
+    text-style: bold;
+}
+
+/* Semantic labels */
+.success {
+    color: #adda78;
+}
+
+.error {
+    color: #fd6883;
+}
+
+.warning {
+    color: #f9cc6c;
+}
+
+/* Static text base */
+Static {
+    background: #2c2525;
+    color: #e6d9db;
+}
+
+Label {
+    color: #e6d9db;
+}
+
+/* RichLog */
+RichLog {
+    background: #2c2525;
+    color: #e6d9db;
+    border: none;
+    height: auto;
+    max-height: 15;
+    min-height: 3;
+}
+
+/* Header label (custom, not built-in Header widget) */
+#app-title {
+    dock: top;
+    background: #2c2525;
+    color: #f38d70;
+    text-style: bold;
+    padding: 0 1;
+    height: 1;
+}
+
+/* Import panel */
+#import-panel {
+    border: round #5b4a45;
+    border-title-color: #f38d70;
+    border-title-style: bold;
+    background: #2c2525;
+    height: auto;
+    max-height: 20;
+    padding: 0 1;
+}
+
+#import-btn {
+    margin: 0 0 1 0;
+}
+
+#import-found {
+    color: #72696a;
+    margin: 0 0 0 2;
+}
