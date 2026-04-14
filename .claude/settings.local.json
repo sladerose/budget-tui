@@ -45,7 +45,8 @@
       "Skill(gsd:resume-work)",
       "Bash(grep -n \"on_mount\\\\|_load_kpis\\\\|synchronous\\\\|async\\\\|worker\\\\|run_in_executor\" /home/slade/Documents/shared/Personal/Life/Budget/tui/screens/*.py)",
       "Bash(uv run:*)",
-      "Bash(awk '/def on_mount/,/def _load_accounts/')"
+      "Bash(awk '/def on_mount/,/def _load_accounts/')",
+      "Bash(git check-ignore:*)"
     ]
   }
 }
