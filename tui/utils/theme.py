@@ -89,6 +89,8 @@ def generate_tcss(colors: dict[str, str]) -> str:
     c1 = colors["color1"]     # red/error
     c2 = colors["color2"]     # green/success
     c3 = colors["color3"]     # yellow/warning
+    c5 = colors["color5"]     # purple
+    c6 = colors["color6"]     # teal
     c8 = colors["color8"]     # bright dim (borders)
 
     # Derive a slightly lighter background for cursor rows -- use selection_background
@@ -296,6 +298,109 @@ RichLog {{
 
 #category-chart {{
     height: 12;
+    background: {bg};
+}}
+
+/* Dashboard layout containers and KPI panels */
+#dashboard {{
+    layout: vertical;
+    height: 1fr;
+}}
+
+#kpi-row {{
+    height: 5;
+    layout: horizontal;
+}}
+
+#kpi-nw {{
+    width: 2fr;
+    border: round {c2};
+    border-title-color: {c2};
+    border-title-style: bold;
+    padding: 0 1;
+    background: {bg};
+}}
+
+#kpi-income {{
+    width: 1fr;
+    border: round {c6};
+    border-title-color: {c6};
+    border-title-style: bold;
+    padding: 0 1;
+    background: {bg};
+}}
+
+#kpi-expense {{
+    width: 1fr;
+    border: round {c1};
+    border-title-color: {c1};
+    border-title-style: bold;
+    padding: 0 1;
+    background: {bg};
+}}
+
+#kpi-savings {{
+    width: 1fr;
+    border: round {c3};
+    border-title-color: {c3};
+    border-title-style: bold;
+    padding: 0 1;
+    background: {bg};
+}}
+
+#mid-row {{
+    height: 1fr;
+    layout: horizontal;
+}}
+
+#bot-row {{
+    height: 1fr;
+    layout: horizontal;
+}}
+
+#accounts-panel {{
+    width: 1fr;
+    border: round {c6};
+    border-title-color: {c6};
+    border-title-style: bold;
+    padding: 0 1;
+    background: {bg};
+}}
+
+#spending-panel {{
+    width: 1fr;
+    border: round {accent};
+    border-title-color: {accent};
+    border-title-style: bold;
+    padding: 0 0;
+    background: {bg};
+}}
+
+#spending-chart {{
+    height: 1fr;
+    background: {bg};
+}}
+
+#budget-panel {{
+    width: 1fr;
+    border: round {c2};
+    border-title-color: {c2};
+    border-title-style: bold;
+    padding: 0 1;
+    background: {bg};
+}}
+
+#cashflow-panel {{
+    width: 1fr;
+    border: round {c5};
+    border-title-color: {c5};
+    border-title-style: bold;
+    padding: 0 0;
+    background: {bg};
+}}
+
+#cashflow-dashboard-chart {{
+    height: 1fr;
     background: {bg};
 }}
 """
