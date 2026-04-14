@@ -10,6 +10,7 @@ from app.db.session import SessionLocal
 from app.services.account_service import AccountService
 from app.services.reporting_service import ReportingService
 from tui.utils.theme import get_omarchy_colors
+from tui.utils.charts import apply_omarchy_theme, cents_to_rands
 
 
 def _fmt_rands(cents: int) -> str:
@@ -46,6 +47,37 @@ class DashboardScreen(Static):
     def on_mount(self) -> None:
         self._load_kpis()
         self._load_accounts()
+        self._load_spending()
+
+    def _load_spending(self) -> None:
+        db = SessionLocal()
+        try:
+            svc = ReportingService(db)
+            budget_data = svc.get_budget_vs_actual(self._month)
+        finally:
+            db.close()
+
+        chart = self.query_one("#spending-chart", PlotextPlot)
+        chart.plt.clear_figure()
+        colors = apply_omarchy_theme(chart.plt)
+
+        top = [b for b in budget_data if b.actual_cents > 0][:8]
+        if not top:
+            chart.plt.text("No spending data", x=0.5, y=0.5)
+        else:
+            labels = [b.category_name[:14] for b in top]
+            values = [cents_to_rands(b.actual_cents) for b in top]
+            chart.plt.bar(
+                labels,
+                values,
+                color=colors["accent"],
+                orientation="horizontal",
+            )
+            chart.plt.title("SPENDING")
+        chart.refresh()
+
+        panel = self.query_one("#spending-panel", Vertical)
+        panel.border_title = "SPENDING"
 
     def _load_accounts(self) -> None:
         c = self._colors
