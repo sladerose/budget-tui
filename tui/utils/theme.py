@@ -287,4 +287,15 @@ RichLog {{
     color: {c0};
     margin: 0 0 0 2;
 }}
+
+/* Braille chart widgets in Reports screen */
+#cashflow-chart {{
+    height: 14;
+    background: {bg};
+}}
+
+#category-chart {{
+    height: 12;
+    background: {bg};
+}}
 """
