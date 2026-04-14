@@ -20,6 +20,29 @@ def _fmt_rands(cents: int) -> str:
     return f"{prefix} {rands:,.0f}"
 
 
+def _budget_bar(actual: int, budget: int, width: int = 20) -> str:
+    """Render a Rich markup progress bar string.
+
+    Returns a string like '████████░░░░  80%' coloured by fill ratio.
+    """
+    if budget <= 0:
+        return "[dim]no budget set[/]"
+    ratio = actual / budget
+    filled = min(int(ratio * width), width)
+    bar = "█" * filled + "░" * (width - filled)
+    pct = ratio * 100
+    if ratio >= 1.0:
+        color = "color1"   # red — over budget
+        flag = " !"
+    elif ratio >= 0.8:
+        color = "color3"   # yellow — approaching
+        flag = ""
+    else:
+        color = "color2"   # green — ok
+        flag = ""
+    return f"[{color}]{bar}[/] [{color}]{pct:.0f}%{flag}[/]"
+
+
 class DashboardScreen(Static):
     """Single-pane dashboard: KPI hero + accounts/spending + budget/cashflow."""
 
@@ -48,6 +71,7 @@ class DashboardScreen(Static):
         self._load_kpis()
         self._load_accounts()
         self._load_spending()
+        self._load_budget()
 
     def _load_spending(self) -> None:
         db = SessionLocal()
@@ -161,3 +185,27 @@ class DashboardScreen(Static):
             f"[dim]{pct:.1f}% of income[/]"
         )
         sav_panel.border_title = "SAVINGS"
+
+    def _load_budget(self) -> None:
+        c = self._colors
+        c0 = c["color0"]
+
+        db = SessionLocal()
+        try:
+            svc = ReportingService(db)
+            rows = svc.get_budget_vs_actual(self._month)
+        finally:
+            db.close()
+
+        # Only show categories that have a budget set
+        budgeted = [r for r in rows if r.budget_cents > 0]
+        lines: list[str] = []
+        for r in budgeted:
+            name = r.category_name[:16]
+            bar = _budget_bar(r.actual_cents, r.budget_cents)
+            amt = f"[{c0}]{_fmt_rands(r.actual_cents)}/{_fmt_rands(r.budget_cents)}[/]"
+            lines.append(f"{name:<16} {bar}  {amt}")
+
+        panel = self.query_one("#budget-panel", Static)
+        panel.update("\n".join(lines) if lines else "[dim]No budgets set[/]")
+        panel.border_title = "BUDGET"
