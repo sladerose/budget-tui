@@ -1,6 +1,7 @@
 """Unit tests for DashboardScreen helper functions."""
 import sys
 import os
+from datetime import date
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../'))
 
 from tui.screens.dashboard import _budget_bar, _fmt_rands
@@ -46,9 +47,6 @@ def test_budget_bar_exactly_100():
     result = _budget_bar(10000, 10000)
     assert "color1" in result
     assert "!" in result
-
-
-from datetime import date
 
 
 def _prev_month(m: date) -> date:

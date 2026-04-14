@@ -4,6 +4,7 @@ ImportBatchRepository — operations for the ImportBatch model.
 
 from __future__ import annotations
 
+from datetime import date
 from uuid import UUID
 
 from sqlalchemy.orm import Session
@@ -24,12 +25,21 @@ class ImportBatchRepository:
             is not None
         )
 
-    def create(self, account_id: UUID, file_name: str, file_hash: str) -> ImportBatch:
+    def create(
+        self,
+        account_id: UUID,
+        file_name: str,
+        file_hash: str,
+        period_start: date,
+        period_end: date,
+    ) -> ImportBatch:
         """Insert a new ImportBatch row."""
         batch = ImportBatch(
             account_id=account_id,
             file_name=file_name,
             file_hash=file_hash,
+            period_start=period_start,
+            period_end=period_end,
         )
         self.db.add(batch)
         self.db.flush()

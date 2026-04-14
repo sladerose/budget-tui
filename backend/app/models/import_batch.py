@@ -6,9 +6,9 @@ data quality issue can be traced back to the exact source file.
 """
 
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 
-from sqlalchemy import DateTime, ForeignKey, String, func
+from sqlalchemy import Date, DateTime, ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.types import Uuid
 
@@ -38,3 +38,7 @@ class ImportBatch(Base, TimestampMixin):
         server_default=func.now(),
         nullable=False,
     )
+
+    # Statement period — extracted from PDF header
+    period_start: Mapped[date | None] = mapped_column(Date, nullable=True, index=True)
+    period_end: Mapped[date | None] = mapped_column(Date, nullable=True, index=True)

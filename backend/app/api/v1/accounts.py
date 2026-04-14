@@ -16,8 +16,9 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import api_key_auth
 from app.db.session import get_db
-from app.schemas.account import AccountCreate, AccountRead, AccountUpdate
+from app.schemas.account import AccountCreate, AccountRead, AccountUpdate, GapRead
 from app.services.account_service import AccountService
+from app.services.gap_service import GapService
 
 router = APIRouter(prefix="/api/v1/accounts", tags=["accounts"])
 
@@ -74,3 +75,13 @@ def delete_account(
 ) -> None:
     """Soft-delete an account by ID."""
     AccountService(db).soft_delete(account_id)
+
+
+@router.get("/{account_id}/gaps", response_model=list[GapRead])
+def get_account_gaps(
+    account_id: UUID,
+    db: Session = Depends(get_db),
+    _: str = Depends(api_key_auth),
+) -> list[GapRead]:
+    """Identify missing statement months for an account."""
+    return GapService(db).get_account_gaps(account_id)

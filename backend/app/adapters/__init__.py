@@ -39,9 +39,27 @@ def get_adapter(institution: str) -> BankAdapter:
     return adapter_class()
 
 
+def auto_detect_adapter(first_page_text: str) -> BankAdapter:
+    """
+    Find the first registered adapter that can parse the given text.
+
+    Raises UnsupportedBankError if no adapter recognizes the text.
+    """
+    for adapter_class in ADAPTER_REGISTRY.values():
+        adapter = adapter_class()
+        if adapter.can_parse(first_page_text):
+            return adapter
+
+    raise UnsupportedBankError(
+        "Could not automatically detect the bank institution from this PDF. "
+        "Please select the account manually."
+    )
+
+
 __all__ = [
     "ADAPTER_REGISTRY",
     "get_adapter",
+    "auto_detect_adapter",
     "BankAdapter",
     "FNBAdapter",
     "ParsedStatement",

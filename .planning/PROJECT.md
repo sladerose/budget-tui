@@ -4,14 +4,14 @@
 
 A personal budgeting platform for a couple managing pooled household finances. It ingests PDF bank statements from multiple accounts, automatically parses and categorises transactions, and surfaces spending insights, budget tracking, and net worth over time — replacing a manual spreadsheet.
 
-## Current Milestone: v1.1 Ingestion & Lifecycle
+## Current Milestone: v1.2 Loan Tracking
 
-**Goal:** Streamline the data entry process and data completeness tracking for household accounts.
+**Goal:** Provide deep insights into debt reduction and payoff projections.
 
 **Target features:**
-- **Bulk Upload**: Select and process multiple PDF statements in a single session.
-- **Fail-Safe Ingestion**: Sequential processing with error reporting and carry-on.
-- **Missing Month Tracker**: Visual gap detection for account statement history.
+- **Loan History**: Track outstanding loan balances over time from statement imports.
+- **Amortisation**: Generate full amortisation schedules based on actual interest/principal splits.
+- **Payoff Scenarios**: "What-if" modelling for extra repayments and interest savings.
 
 ## Core Value
 
@@ -29,10 +29,12 @@ Upload our PDF statements and immediately know where our money went, whether we'
 - ✓ Budget vs actual tracking with color coding — v1.0
 - ✓ Historical cash flow and net worth reporting — v1.0
 - ✓ Repayment split (interest/principal) for loan imports — v1.0
+- ✓ Bulk upload multiple PDFs with auto-routing — v1.1
+- ✓ Visual statement coverage grid (gap tracking) — v1.1
 
 ### Active
 
-- [ ] Phase 05: Loan Tracking and Amortisation
+- [ ] Phase 07: Loan Tracking and Amortisation
 - [ ] Home loan balance history chart over time
 - [ ] Projected payoff scenarios with "what-if" extra repayments
 - [ ] Full amortisation schedule generation
@@ -68,6 +70,8 @@ Upload our PDF statements and immediately know where our money went, whether we'
 | Rules Engine Priority | Enables deterministic multi-rule matching for overlapping keywords | ✓ Good |
 | Reporting Parameterization | Endpoints accept `months` parameter for flexible history depth | ✓ Good |
 | Recharts Formatter Workaround | Used `eslint-disable` for `any` due to Recharts v2 typing limits | ⚠️ Revisit v3 |
+| Sequential Bulk Ingestion | Frontend-led loop provides better progress feedback and error resilience | ✓ Good |
+| Period-based Gap Tracking | Identifying missing days between statements is more accurate than calendar months | ✓ Good |
 
 ## Evolution
 
@@ -89,7 +93,7 @@ This document evolves at phase transitions and milestone boundaries.
 ---
 ## Current State
 
-**Milestone v1.1 Started** — Refining requirements for Bulk Upload and Lifecycle Tracking. v1.0 (Foundation and Reporting) is shipped and tagged.
+**Milestone v1.1 Complete** — Bulk ingestion and completeness tracker implemented. Starting Milestone v1.2 (Loan Tracking).
 
 ---
-*Last updated: 2026-04-05 after v1.1 milestone initialization*
+*Last updated: 2026-04-05 after v1.1 completion*

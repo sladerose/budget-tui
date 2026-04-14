@@ -32,8 +32,8 @@ export async function createAccount(payload: AccountCreate): Promise<AccountRead
   return data;
 }
 
-export async function updateAccount(id: string, data: Partial<AccountRead>): Promise<AccountRead> {
-  const { data } = await apiClient.patch<AccountRead>(`/api/v1/accounts/${id}`, data);
+export async function updateAccount(id: string, payload: Partial<AccountRead>): Promise<AccountRead> {
+  const { data } = await apiClient.patch<AccountRead>(`/api/v1/accounts/${id}`, payload);
   return data;
 }
 

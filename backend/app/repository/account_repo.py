@@ -41,6 +41,14 @@ class AccountRepository:
         """Fetch an account by id; soft-deleted rows are filtered automatically."""
         return self.db.get(Account, account_id)
 
+    def get_by_identifier(self, identifier: str) -> Account | None:
+        """Fetch an account by its account_identifier; returns None if not found."""
+        return (
+            self.db.query(Account)
+            .filter(Account.account_identifier == identifier)
+            .first()
+        )
+
     def get_or_404(self, account_id: UUID) -> Account:
         """Fetch account or raise HTTP 404 if not found."""
         account = self.get(account_id)

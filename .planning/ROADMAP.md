@@ -20,8 +20,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 2: PDF Ingestion and Account Management** - Working PDF upload pipeline for all household accounts (completed 2026-04-04)
 - [x] **Phase 3: Transaction Management and Categorisation** - Full transaction workflow, auto-rules, and manual splits (completed 2026-04-04)
 - [x] **Phase 4: Budgeting and Reporting** - Spending by category, budget vs actual, and net worth views (completed 2026-04-05)
-- [ ] **Phase 5: Bulk Ingestion and Error Recovery** - Sequential multi-file upload queue with individual status tracking and fail-safe "carry-on" logic.
-- [ ] **Phase 6: Data Lifecycle and Gap Tracking** - Visual "Completeness Tracker" grid identifying missing statement months and providing quick-upload actions.
+- [x] **Phase 5: Bulk Ingestion and Error Recovery** - Sequential multi-file upload queue with individual status tracking and auto-account detection (completed 2026-04-05).
+- [x] **Phase 6: Data Lifecycle and Gap Tracking** - Visual "Completeness Tracker" grid identifying missing statement months (completed 2026-04-05).
 - [ ] **Phase 7: Loan Tracking and Amortisation** - Outstanding loan balances over time, amortisation schedules, payoff date projection, and extra-repayment scenarios.
 
 ## Phase Details
@@ -119,20 +119,21 @@ insight the household currently gets from a manual spreadsheet.
 ### Phase 5: Bulk Ingestion and Error Recovery
 **Goal**: Users can upload dozens of statements at once, seeing individual progress and handled errors, turning the ingestion process from a chore into a high-speed batch operation.
 **Depends on**: Phase 4
-**Requirements**: BULK-01, BULK-02, BULK-03, BULK-04
+**Requirements**: BULK-01, BULK-02, BULK-03, BULK-04, GAP-01, GAP-02, GAP-03
 **Success Criteria**:
   1. User can drag and drop 10+ PDFs into the upload dialog and see them listed in a queue.
   2. Each file shows a clear status (Success, Duplicate, Error) as it is processed; duplicates do not halt the queue.
   3. Final summary shows total added across the entire batch.
+  4. Visual completeness grid on account cards identifies missing statement months.
+**Plans**: 2 plans
+- [x] 05-01-PLAN.md — Backend Infrastructure (Discovery API & Gap logic) (completed 2026-04-05)
+- [x] 05-02-PLAN.md — Frontend Implementation (Bulk Queue & Tracker Grid) (completed 2026-04-05)
 
 ### Phase 6: Data Lifecycle and Gap Tracking
-**Goal**: Users have a high-level visual "Completeness Map" for every account, ensuring no month is skipped and making it easy to identify and fill gaps.
+**Goal**: Users have a high-level visual "Completeness Map" for every account (Implemented in Phase 5).
 **Depends on**: Phase 5
 **Requirements**: GAP-01, GAP-02, GAP-03
-**Success Criteria**:
-  1. Backend API returns a correct map of "Imported" vs "Missing" months for any account.
-  2. Frontend displays a 12-month grid (or similar) per account that clearly highlights missing statement gaps.
-  3. Clicking a "Missing" month opens the upload dialog pre-configured for that account.
+**Plans**: 0 plans (Merged into Phase 5)
 
 ### Phase 7: Loan Tracking and Amortisation
 **Goal**: Users can track outstanding loan balances over time and run payoff scenarios anchored to actual statement balances.
@@ -150,6 +151,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7
 | 2. PDF Ingestion and Account Management | 4/4 | Complete | 2026-04-04 |
 | 3. Transaction Management and Categorisation | 4/4 | Complete | 2026-04-04 |
 | 4. Budgeting and Reporting | 1/1 | Complete | 2026-04-05 |
-| 5. Bulk Ingestion and Error Recovery | 0/2 | Not started | - |
-| 6. Data Lifecycle and Gap Tracking | 0/2 | Not started | - |
+| 5. Bulk Ingestion and Error Recovery | 2/2 | Complete | 2026-04-05 |
+| 6. Data Lifecycle and Gap Tracking | 0/0 | Merged into P5 | 2026-04-05 |
 | 7. Loan Tracking and Amortisation | 0/4 | Not started | - |

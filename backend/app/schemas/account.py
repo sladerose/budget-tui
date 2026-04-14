@@ -65,3 +65,8 @@ class AccountUpdate(BaseModel):
     type: AccountType | None = None
     institution: str | None = None
     account_identifier: str | None = None
+
+
+class GapRead(BaseModel):
+    start_date: date
+    end_date: date
