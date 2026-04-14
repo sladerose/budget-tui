@@ -1,13 +1,31 @@
 """Dashboard screen -- single-pane btop-style overview."""
 
+from datetime import date
 from textual.app import ComposeResult
 from textual.containers import Horizontal, Vertical
 from textual.widgets import Static
 from textual_plotext import PlotextPlot
 
+from app.db.session import SessionLocal
+from app.services.account_service import AccountService
+from app.services.reporting_service import ReportingService
+from tui.utils.theme import get_omarchy_colors
+
+
+def _fmt_rands(cents: int) -> str:
+    """Format integer cents as 'R X,XXX,XXX' string."""
+    rands = abs(cents) / 100
+    prefix = "-R" if cents < 0 else "R"
+    return f"{prefix} {rands:,.0f}"
+
 
 class DashboardScreen(Static):
     """Single-pane dashboard: KPI hero + accounts/spending + budget/cashflow."""
+
+    def __init__(self, month: date | None = None, **kwargs) -> None:
+        super().__init__(**kwargs)
+        self._month = month or date.today().replace(day=1)
+        self._colors = get_omarchy_colors()
 
     def compose(self) -> ComposeResult:
         with Vertical(id="dashboard"):
@@ -24,3 +42,51 @@ class DashboardScreen(Static):
                 yield Static("", id="budget-panel")
                 with Vertical(id="cashflow-panel"):
                     yield PlotextPlot(id="cashflow-dashboard-chart")
+
+    def on_mount(self) -> None:
+        self._load_kpis()
+
+    def _load_kpis(self) -> None:
+        c = self._colors
+        c2, c6, c1, c3 = c["color2"], c["color6"], c["color1"], c["color3"]
+
+        db = SessionLocal()
+        try:
+            svc = ReportingService(db)
+
+            # Net worth: take the latest point from a 1-month history window
+            nw_history = svc.get_net_worth_history(months=1)
+            nw_cents = nw_history[0].net_worth_cents if nw_history else 0
+            assets_cents = nw_history[0].assets_cents if nw_history else 0
+            liabilities_cents = nw_history[0].liabilities_cents if nw_history else 0
+
+            ive = svc.get_income_vs_expenses(self._month)
+            income_cents = ive.income_cents
+            expenses_cents = ive.expenses_cents
+            savings_cents = ive.net_savings_cents
+        finally:
+            db.close()
+
+        nw_panel = self.query_one("#kpi-nw", Static)
+        nw_panel.update(
+            f"[bold {c2}]{_fmt_rands(nw_cents)}[/]\n"
+            f"[dim]assets {_fmt_rands(assets_cents)} · liabilities {_fmt_rands(liabilities_cents)}[/]"
+        )
+        nw_panel.border_title = "NET WORTH"
+
+        inc_panel = self.query_one("#kpi-income", Static)
+        inc_panel.update(f"[bold {c6}]{_fmt_rands(income_cents)}[/]")
+        inc_panel.border_title = "INCOME"
+
+        exp_panel = self.query_one("#kpi-expense", Static)
+        exp_panel.update(f"[bold {c1}]{_fmt_rands(expenses_cents)}[/]")
+        exp_panel.border_title = "EXPENSES"
+
+        savings_color = c1 if savings_cents < 0 else c3
+        pct = (savings_cents / income_cents * 100) if income_cents else 0
+        sav_panel = self.query_one("#kpi-savings", Static)
+        sav_panel.update(
+            f"[bold {savings_color}]{_fmt_rands(savings_cents)}[/]\n"
+            f"[dim]{pct:.1f}% of income[/]"
+        )
+        sav_panel.border_title = "SAVINGS"
